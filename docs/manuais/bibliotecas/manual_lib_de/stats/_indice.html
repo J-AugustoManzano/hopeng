@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Bibliothek stats</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.45;color:#111;background:#fff;margin:0}
+.topo{background:#17375e;color:#fff;padding:10px 18px;font-size:16px}
+.topo a{color:#cfe3ff;text-decoration:none}
+.topo b{color:#fff}
+.mods{background:#e8eef6;border-bottom:1px solid #b9c7da;padding:8px 18px;font-size:16px}
+.mods a{margin-right:14px;color:#17375e;text-decoration:none;white-space:nowrap}
+.mods a.atual{font-weight:bold;text-decoration:underline}
+.corpo{padding:16px;max-width:1200px}
+h1{font-size:28px;margin:6px 0 12px}
+h2{font-size:22px;margin:22px 0 8px;color:#17375e}
+table.ref{border-collapse:collapse;width:100%;margin-bottom:8px}
+table.ref th{background:#17375e;color:#fff;text-align:left;padding:7px 10px;font-size:16px}
+table.ref td{border:1px solid #b9c7da;padding:8px 10px;vertical-align:top}
+table.ex{border-collapse:collapse;width:100%}
+table.ex td{border:1px solid #d3dbe7;padding:7px 10px;vertical-align:top}
+td.rot{width:90px;background:#f2f5fa;font-weight:bold;color:#17375e}
+code,pre{font-family:Consolas,"Courier New",monospace;font-size:17px}
+pre{margin:0;white-space:pre-wrap;word-break:break-word}
+.tipo{color:#555}
+.nota{background:#fff4d6;border:1px solid #e3c36b;padding:8px 10px;margin:10px 0}
+.mini{font-size:14px;color:#555;margin-top:24px;border-top:1px solid #ccc;padding-top:8px}
+.nav2{margin:14px 0;font-size:16px}
+a{color:#0b4a9b}
+table.lista td.f{white-space:nowrap}
+.letra{display:inline-block;margin:0 4px 4px 0}
+</style></head><body>
+<div class="topo"><a href="../index.html">Hope NG</a> &gt; <a href="../index.html">Referenz</a> &gt; <b>stats</b></div>
+<div class="mods"><a href="../index.html">Start</a> | Bibliotheken: <a href="../combinators/_indice.html">combinators</a><a href="../common/_indice.html">common</a><a href="../cripto/_indice.html">cripto</a><a href="../functional/_indice.html">functional</a><a href="../maybe/_indice.html">maybe</a><a href="../sets/_indice.html">sets</a><a href="../sort/_indice.html">sort</a><a href="../stats/_indice.html" class=atual>stats</a><a href="../structures/_indice.html">structures</a><a href="../trees/_indice.html">trees</a></div>
+<div class="corpo">
+<h1>Bibliothek stats</h1>
+<p>Statistik, Kombinatorik und Zahlentheorie. Version der Bibliothek: 1.0. Funktionen: 27.</p>
+<p>Erklärtes Ziel: Mittelwert, Median, Varianz, Kombinatorik, Primzahlen, ggT/kgV von</p>
+<h2>Funktionen</h2>
+<table class="ref lista"><tr><th>Funktion</th><th>Typ</th><th>Operationstyp</th><th>Beschreibung</th></tr>
+<tr><td class="f"><a href="bell.html"><code>bell</code></a></td><td><code>num -&gt; num</code></td><td>Kombinatorik</td><td>Die n-te Bell-Zahl: die Anzahl der Möglichkeiten, eine Menge von n Elementen in Gruppen zu zerlegen.</td></tr>
+<tr><td class="f"><a href="catalan.html"><code>catalan</code></a></td><td><code>num -&gt; num</code></td><td>Kombinatorik</td><td>Die n-te Catalan-Zahl (1, 1, 2, 5, 14, 42, ...), die zum Beispiel die Möglichkeiten zählt, einen Ausdruck zu klammern.</td></tr>
+<tr><td class="f"><a href="comb.html"><code>comb</code></a></td><td><code>num # num -&gt; num</code></td><td>Kombinatorik</td><td>Kombination: auf wie viele Arten man k Elemente aus n auswählt, unabhängig von der Reihenfolge.</td></tr>
+<tr><td class="f"><a href="co-prime.html"><code>coPrime</code></a></td><td><code>num # num -&gt; truval</code></td><td>Zahlentheorie</td><td>Prüft, ob zwei Zahlen teilerfremd sind (der einzige gemeinsame Teiler ist 1).</td></tr>
+<tr><td class="f"><a href="correlation.html"><code>correlation</code></a></td><td><code>list num # list num -&gt; num</code></td><td>Statistik</td><td>Pearson-Korrelationskoeffizient zweier Listen gleicher Größe: von -1 (gegenläufig) bis 1 (gleichläufig).</td></tr>
+<tr><td class="f"><a href="covariance.html"><code>covariance</code></a></td><td><code>list num # list num -&gt; num</code></td><td>Statistik</td><td>Kovarianz zweier Listen gleicher Größe: zeigt an, ob die beiden in dieselbe Richtung variieren.</td></tr>
+<tr><td class="f"><a href="factorial.html"><code>factorial</code></a></td><td><code>num -&gt; num</code></td><td>Kombinatorik</td><td>Fakultät von n: Produkt von 1 bis n.</td></tr>
+<tr><td class="f"><a href="fibonacci.html"><code>fibonacci</code></a></td><td><code>num -&gt; num</code></td><td>Kombinatorik</td><td>Die n-te Zahl der Fibonacci-Folge (0, 1, 1, 2, 3, 5, 8, ...).</td></tr>
+<tr><td class="f"><a href="gcd-list.html"><code>gcdList</code></a></td><td><code>list num -&gt; num</code></td><td>Zahlentheorie</td><td>Größter gemeinsamer Teiler aller Zahlen der Liste.</td></tr>
+<tr><td class="f"><a href="iqr.html"><code>iqr</code></a></td><td><code>list num -&gt; num</code></td><td>Statistik</td><td>Interquartilsabstand: Differenz zwischen dem dritten und dem ersten Quartil.</td></tr>
+<tr><td class="f"><a href="is-prime.html"><code>isPrime</code></a></td><td><code>num -&gt; truval</code></td><td>Zahlentheorie</td><td>Prüft, ob die Zahl eine Primzahl ist.</td></tr>
+<tr><td class="f"><a href="lcm-list.html"><code>lcmList</code></a></td><td><code>list num -&gt; num</code></td><td>Zahlentheorie</td><td>Kleinstes gemeinsames Vielfaches aller Zahlen der Liste.</td></tr>
+<tr><td class="f"><a href="mean.html"><code>mean</code></a></td><td><code>list num -&gt; num</code></td><td>Statistik</td><td>Arithmetisches Mittel der Werte der Liste.</td></tr>
+<tr><td class="f"><a href="median.html"><code>median</code></a></td><td><code>list num -&gt; num</code></td><td>Statistik</td><td>Median: der mittlere Wert der sortierten Liste (bei gerader Anzahl das Mittel der beiden mittleren).</td></tr>
+<tr><td class="f"><a href="mode.html"><code>mode</code></a></td><td><code>list num -&gt; num</code></td><td>Statistik</td><td>Modus: der Wert, der in der Liste am häufigsten vorkommt.</td></tr>
+<tr><td class="f"><a href="multiple.html"><code>multiple</code></a></td><td><code>num # num -&gt; truval</code></td><td>Zahlentheorie</td><td>Prüft, ob die erste Zahl ein Vielfaches der zweiten ist.</td></tr>
+<tr><td class="f"><a href="multiset-combs.html"><code>multisetCombs</code></a></td><td><code>num # num -&gt; num</code></td><td>Kombinatorik</td><td>Anzahl der Kombinationen mit Wiederholung: k Elemente aus n Arten wählen, Wiederholung erlaubt.</td></tr>
+<tr><td class="f"><a href="pascal.html"><code>pascal</code></a></td><td><code>num -&gt; list num</code></td><td>Kombinatorik</td><td>Zeile n des Pascalschen Dreiecks (die Koeffizienten von (a + b) hoch n).</td></tr>
+<tr><td class="f"><a href="percentile.html"><code>percentile</code></a></td><td><code>num # list num -&gt; num</code></td><td>Statistik</td><td>Perzentil: mit der Zahl p (von 0 bis 100) und der Liste wird die Liste sortiert und das Element an der Position p % zurückgegeben (Index abgerundet).</td></tr>
+<tr><td class="f"><a href="perm.html"><code>perm</code></a></td><td><code>num # num -&gt; num</code></td><td>Kombinatorik</td><td>Variation: auf wie viele Arten k Elemente aus n ausgewählt und angeordnet werden können.</td></tr>
+<tr><td class="f"><a href="prime-factors.html"><code>primeFactors</code></a></td><td><code>num -&gt; list num</code></td><td>Zahlentheorie</td><td>Listet die verschiedenen Primfaktoren der Zahl in aufsteigender Reihenfolge auf (jede Primzahl erscheint nur einmal, ohne Angabe der Vielfachheit).</td></tr>
+<tr><td class="f"><a href="prime-lst.html"><code>primeLst</code></a></td><td><code>num # num -&gt; list num</code></td><td>Zahlentheorie</td><td>Listet die Primzahlen im Intervall (a, b) auf, einschließlich der Grenzen.</td></tr>
+<tr><td class="f"><a href="quartile.html"><code>quartile</code></a></td><td><code>num # list num -&gt; num</code></td><td>Statistik</td><td>Quartil: mit der Zahl q (1, 2 oder 3) und der Liste wird der Wert an der Position 25 %, 50 % oder 75 % der sortierten Liste zurückgegeben (verwendet percentile).</td></tr>
+<tr><td class="f"><a href="range-stat.html"><code>rangeStat</code></a></td><td><code>list alpha -&gt; alpha # alpha</code></td><td>Statistik</td><td>Gibt das Paar (kleinster, größter) der Liste zurück.</td></tr>
+<tr><td class="f"><a href="range-value.html"><code>rangeValue</code></a></td><td><code>list num -&gt; num</code></td><td>Statistik</td><td>Spannweite: Differenz zwischen dem größten und dem kleinsten Wert der Liste.</td></tr>
+<tr><td class="f"><a href="stddev.html"><code>stddev</code></a></td><td><code>list num -&gt; num</code></td><td>Statistik</td><td>Standardabweichung: Quadratwurzel der Varianz.</td></tr>
+<tr><td class="f"><a href="variance.html"><code>variance</code></a></td><td><code>list num -&gt; num</code></td><td>Statistik</td><td>Varianz: Mittelwert der Quadrate der Abweichungen vom Mittelwert.</td></tr>
+</table><div class="mini">Hope NG — Referenzhandbuch der Bibliotheken (hope/libs). Die Beispiele wurden im Interpreter ausgeführt, und die gezeigten Ausgaben sind die erhaltenen.</div></div></body></html>

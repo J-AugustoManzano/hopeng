@@ -1,0 +1,10 @@
+Hope NG - Licença de uso
+
+Copyright, 2027 - José Augusto N. G. Manzano [AM-42]
+Registro no INPI: BR 51 2026 012920-6
+
+O Hope NG é um programa gratuito (freeware).
+
+1. O uso do programa é livre e não tem custo.
+2. O programa é distribuído somente na forma de executável. O código-fonte não é fornecido.
+3. O programa é fornecido "como está", sem garantia de qualquer tipo, expressa ou implícita. O autor não se responsabiliza por danos ou prejuízos decorrentes do uso do programa.

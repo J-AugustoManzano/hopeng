@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Hope NG — Guía de referencia de las bibliotecas</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.45;color:#111;background:#fff;margin:0}
+.topo{background:#17375e;color:#fff;padding:10px 18px;font-size:16px}
+.topo a{color:#cfe3ff;text-decoration:none}
+.topo b{color:#fff}
+.mods{background:#e8eef6;border-bottom:1px solid #b9c7da;padding:8px 18px;font-size:16px}
+.mods a{margin-right:14px;color:#17375e;text-decoration:none;white-space:nowrap}
+.mods a.atual{font-weight:bold;text-decoration:underline}
+.corpo{padding:16px;max-width:1200px}
+h1{font-size:28px;margin:6px 0 12px}
+h2{font-size:22px;margin:22px 0 8px;color:#17375e}
+table.ref{border-collapse:collapse;width:100%;margin-bottom:8px}
+table.ref th{background:#17375e;color:#fff;text-align:left;padding:7px 10px;font-size:16px}
+table.ref td{border:1px solid #b9c7da;padding:8px 10px;vertical-align:top}
+table.ex{border-collapse:collapse;width:100%}
+table.ex td{border:1px solid #d3dbe7;padding:7px 10px;vertical-align:top}
+td.rot{width:90px;background:#f2f5fa;font-weight:bold;color:#17375e}
+code,pre{font-family:Consolas,"Courier New",monospace;font-size:17px}
+pre{margin:0;white-space:pre-wrap;word-break:break-word}
+.tipo{color:#555}
+.nota{background:#fff4d6;border:1px solid #e3c36b;padding:8px 10px;margin:10px 0}
+.mini{font-size:14px;color:#555;margin-top:24px;border-top:1px solid #ccc;padding-top:8px}
+.nav2{margin:14px 0;font-size:16px}
+a{color:#0b4a9b}
+table.lista td.f{white-space:nowrap}
+.letra{display:inline-block;margin:0 4px 4px 0}
+</style></head><body>
+<div class="topo"><b>Hope NG</b> &gt; Referencia de las bibliotecas</div>
+<div class="mods"><a href="index.html">Inicio</a> | Bibliotecas: <a href="combinators/_indice.html">combinators</a><a href="common/_indice.html">common</a><a href="cripto/_indice.html">cripto</a><a href="functional/_indice.html">functional</a><a href="maybe/_indice.html">maybe</a><a href="sets/_indice.html">sets</a><a href="sort/_indice.html">sort</a><a href="stats/_indice.html">stats</a><a href="structures/_indice.html">structures</a><a href="trees/_indice.html">trees</a></div>
+<div class="corpo">
+<h1>Guía de referencia de las bibliotecas de Hope NG</h1>
+<p>Cada función tiene una página con la biblioteca a la que pertenece, la función, el tipo, el tipo de operación, la descripción, las funciones relacionadas y ejemplos de uso (entrada y salida). Elija una biblioteca a continuación o busque la función en el índice alfabético.</p>
+<h2>Bibliotecas</h2><table class="ref"><tr><th>Biblioteca</th><th>Contenido</th><th>Funciones</th></tr>
+<tr><td><a href="combinators/_indice.html"><b>combinators</b></a></td><td>Combinadores</td><td>6</td></tr>
+<tr><td><a href="common/_indice.html"><b>common</b></a></td><td>Simulación de Prelude y Data.List</td><td>292</td></tr>
+<tr><td><a href="cripto/_indice.html"><b>cripto</b></a></td><td>Cifras clásicas</td><td>19</td></tr>
+<tr><td><a href="functional/_indice.html"><b>functional</b></a></td><td>Recursos funcionales</td><td>5</td></tr>
+<tr><td><a href="maybe/_indice.html"><b>maybe</b></a></td><td>Maybe, Either y Result</td><td>37</td></tr>
+<tr><td><a href="sets/_indice.html"><b>sets</b></a></td><td>Conjuntos</td><td>13</td></tr>
+<tr><td><a href="sort/_indice.html"><b>sort</b></a></td><td>Algoritmos de ordenación</td><td>11</td></tr>
+<tr><td><a href="stats/_indice.html"><b>stats</b></a></td><td>Estadística, combinatoria y teoría de números</td><td>27</td></tr>
+<tr><td><a href="structures/_indice.html"><b>structures</b></a></td><td>Pila y cola</td><td>5</td></tr>
+<tr><td><a href="trees/_indice.html"><b>trees</b></a></td><td>Árboles binarios</td><td>24</td></tr>
+</table>
+<h2>Cómo usar una biblioteca</h2><p>Para cargar una biblioteca en el intérprete, escriba <code>uses nombre;</code>, por ejemplo <code>uses sets;</code>. En las fichas, la entrada muestra lo que se escribió después del prompt y la salida muestra el valor y el tipo que devolvió Hope NG. Los argumentos de las funciones con más de un parámetro van entre paréntesis, separados por comas.</p>
+<h2>Índice alfabético de funciones</h2><p><a class="letra" href="#LS"><b>#</b></a> <a class="letra" href="#LA"><b>A</b></a> <a class="letra" href="#LB"><b>B</b></a> <a class="letra" href="#LC"><b>C</b></a> <a class="letra" href="#LD"><b>D</b></a> <a class="letra" href="#LE"><b>E</b></a> <a class="letra" href="#LF"><b>F</b></a> <a class="letra" href="#LG"><b>G</b></a> <a class="letra" href="#LH"><b>H</b></a> <a class="letra" href="#LI"><b>I</b></a> <a class="letra" href="#LJ"><b>J</b></a> <a class="letra" href="#LK"><b>K</b></a> <a class="letra" href="#LL"><b>L</b></a> <a class="letra" href="#LM"><b>M</b></a> <a class="letra" href="#LN"><b>N</b></a> <a class="letra" href="#LO"><b>O</b></a> <a class="letra" href="#LP"><b>P</b></a> <a class="letra" href="#LQ"><b>Q</b></a> <a class="letra" href="#LR"><b>R</b></a> <a class="letra" href="#LS"><b>S</b></a> <a class="letra" href="#LT"><b>T</b></a> <a class="letra" href="#LU"><b>U</b></a> <a class="letra" href="#LV"><b>V</b></a> <a class="letra" href="#LW"><b>W</b></a> <a class="letra" href="#LY"><b>Y</b></a> <a class="letra" href="#LZ"><b>Z</b></a></p>
+<table class="ref"><tr><th>Función</th><th>Biblioteca(s)</th></tr>
+<tr><td><a name="LS"></a><code>\\</code></td><td><a href="common/_b_b.html">common</a></td></tr>
+<tr><td><a name="LA"></a><code>after</code></td><td><a href="common/after.html">common</a></td></tr>
+<tr><td><code>all</code></td><td><a href="common/all.html">common</a></td></tr>
+<tr><td><code>allSame</code></td><td><a href="common/all-same.html">common</a></td></tr>
+<tr><td><code>andList</code></td><td><a href="common/and-list.html">common</a></td></tr>
+<tr><td><code>any</code></td><td><a href="common/any.html">common</a></td></tr>
+<tr><td><code>anySame</code></td><td><a href="common/any-same.html">common</a></td></tr>
+<tr><td><code>apMaybe</code></td><td><a href="common/ap-maybe.html">common</a>, <a href="maybe/ap-maybe.html">maybe</a></td></tr>
+<tr><td><code>apply</code></td><td><a href="common/apply.html">common</a></td></tr>
+<tr><td><a name="LB"></a><code>B</code></td><td><a href="combinators/-b.html">combinators</a></td></tr>
+<tr><td><code>bell</code></td><td><a href="common/bell.html">common</a>, <a href="stats/bell.html">stats</a></td></tr>
+<tr><td><code>between</code></td><td><a href="common/between.html">common</a></td></tr>
+<tr><td><code>bindMaybe</code></td><td><a href="common/bind-maybe.html">common</a>, <a href="maybe/bind-maybe.html">maybe</a></td></tr>
+<tr><td><code>bindResult</code></td><td><a href="common/bind-result.html">common</a>, <a href="maybe/bind-result.html">maybe</a></td></tr>
+<tr><td><code>bitonicSort</code></td><td><a href="sort/bitonic-sort.html">sort</a></td></tr>
+<tr><td><code>break</code></td><td><a href="common/break.html">common</a></td></tr>
+<tr><td><code>breakApart</code></td><td><a href="common/break-apart.html">common</a></td></tr>
+<tr><td><code>bubbleSort</code></td><td><a href="sort/bubble-sort.html">sort</a></td></tr>
+<tr><td><a name="LC"></a><code>C</code></td><td><a href="combinators/-c.html">combinators</a></td></tr>
+<tr><td><code>cartesianProduct</code></td><td><a href="common/cartesian-product.html">common</a></td></tr>
+<tr><td><code>catalan</code></td><td><a href="common/catalan.html">common</a>, <a href="stats/catalan.html">stats</a></td></tr>
+<tr><td><code>catMaybes</code></td><td><a href="common/cat-maybes.html">common</a>, <a href="maybe/cat-maybes.html">maybe</a></td></tr>
+<tr><td><code>choose</code></td><td><a href="common/choose.html">common</a></td></tr>
+<tr><td><code>chunksOf</code></td><td><a href="common/chunks-of.html">common</a></td></tr>
+<tr><td><code>comb</code></td><td><a href="common/comb.html">common</a>, <a href="stats/comb.html">stats</a></td></tr>
+<tr><td><code>combine</code></td><td><a href="common/combine.html">common</a></td></tr>
+<tr><td><code>combs</code></td><td><a href="common/combs.html">common</a></td></tr>
+<tr><td><code>combSort</code></td><td><a href="sort/comb-sort.html">sort</a></td></tr>
+<tr><td><code>compare</code></td><td><a href="common/compare.html">common</a></td></tr>
+<tr><td><code>complement</code></td><td><a href="common/complement.html">common</a>, <a href="sets/complement.html">sets</a></td></tr>
+<tr><td><code>compose</code></td><td><a href="common/compose.html">common</a></td></tr>
+<tr><td><code>composeList</code></td><td><a href="common/compose-list.html">common</a></td></tr>
+<tr><td><code>compress</code></td><td><a href="common/compress.html">common</a></td></tr>
+<tr><td><code>concat</code></td><td><a href="common/concat.html">common</a></td></tr>
+<tr><td><code>concatMap</code></td><td><a href="common/concat-map.html">common</a></td></tr>
+<tr><td><code>const</code></td><td><a href="common/const.html">common</a></td></tr>
+<tr><td><code>contains</code></td><td><a href="common/contains.html">common</a></td></tr>
+<tr><td><code>coPrime</code></td><td><a href="common/co-prime.html">common</a>, <a href="stats/co-prime.html">stats</a></td></tr>
+<tr><td><code>correlation</code></td><td><a href="common/correlation.html">common</a>, <a href="stats/correlation.html">stats</a></td></tr>
+<tr><td><code>count</code></td><td><a href="common/count.html">common</a></td></tr>
+<tr><td><code>countBy</code></td><td><a href="common/count-by.html">common</a></td></tr>
+<tr><td><code>covariance</code></td><td><a href="common/covariance.html">common</a>, <a href="stats/covariance.html">stats</a></td></tr>
+<tr><td><code>curry</code></td><td><a href="common/curry.html">common</a></td></tr>
+<tr><td><code>curry3</code></td><td><a href="common/curry3.html">common</a></td></tr>
+<tr><td><code>cycle</code></td><td><a href="common/cycle.html">common</a></td></tr>
+<tr><td><code>cycleSort</code></td><td><a href="sort/cycle-sort.html">sort</a></td></tr>
+<tr><td><a name="LD"></a><code>decryptAlbam</code></td><td><a href="cripto/decrypt-albam.html">cripto</a></td></tr>
+<tr><td><code>decryptAtbah</code></td><td><a href="cripto/decrypt-atbah.html">cripto</a></td></tr>
+<tr><td><code>decryptAtbash</code></td><td><a href="cripto/decrypt-atbash.html">cripto</a></td></tr>
+<tr><td><code>decryptAvgad</code></td><td><a href="cripto/decrypt-avgad.html">cripto</a></td></tr>
+<tr><td><code>decryptCaesar</code></td><td><a href="cripto/decrypt-caesar.html">cripto</a></td></tr>
+<tr><td><code>decryptColumnar</code></td><td><a href="cripto/decrypt-columnar.html">cripto</a></td></tr>
+<tr><td><code>decryptPolibio</code></td><td><a href="cripto/decrypt-polibio.html">cripto</a></td></tr>
+<tr><td><code>decryptRailFence</code></td><td><a href="cripto/decrypt-rail-fence.html">cripto</a></td></tr>
+<tr><td><code>decryptVigenere</code></td><td><a href="cripto/decrypt-vigenere.html">cripto</a></td></tr>
+<tr><td><code>delete</code></td><td><a href="common/delete.html">common</a></td></tr>
+<tr><td><code>deleteBy</code></td><td><a href="common/delete-by.html">common</a></td></tr>
+<tr><td><code>deleteFirsts</code></td><td><a href="functional/delete-firsts.html">functional</a></td></tr>
+<tr><td><code>deleteFirstsBy</code></td><td><a href="common/delete-firsts-by.html">common</a></td></tr>
+<tr><td><code>dequeue</code></td><td><a href="common/dequeue.html">common</a>, <a href="structures/dequeue.html">structures</a></td></tr>
+<tr><td><code>difference</code></td><td><a href="common/difference.html">common</a>, <a href="sets/difference.html">sets</a></td></tr>
+<tr><td><code>dist</code></td><td><a href="common/dist.html">common</a></td></tr>
+<tr><td><code>distinct</code></td><td><a href="common/distinct.html">common</a>, <a href="sets/distinct.html">sets</a></td></tr>
+<tr><td><code>divMod</code></td><td><a href="common/div-mod.html">common</a></td></tr>
+<tr><td><code>dotProduct</code></td><td><a href="common/dot-product.html">common</a></td></tr>
+<tr><td><code>drop</code></td><td><a href="common/drop.html">common</a></td></tr>
+<tr><td><code>dropEnd</code></td><td><a href="common/drop-end.html">common</a></td></tr>
+<tr><td><code>dropFirst</code></td><td><a href="common/drop-first.html">common</a></td></tr>
+<tr><td><code>dropWhile</code></td><td><a href="common/drop-while.html">common</a></td></tr>
+<tr><td><code>duplicates</code></td><td><a href="common/duplicates.html">common</a></td></tr>
+<tr><td><a name="LE"></a><code>either</code></td><td><a href="common/either.html">common</a>, <a href="maybe/either.html">maybe</a></td></tr>
+<tr><td><code>eitherToMaybe</code></td><td><a href="common/either-to-maybe.html">common</a>, <a href="maybe/either-to-maybe.html">maybe</a></td></tr>
+<tr><td><code>elem</code></td><td><a href="common/elem.html">common</a></td></tr>
+<tr><td><code>elemBy</code></td><td><a href="common/elem-by.html">common</a></td></tr>
+<tr><td><code>elemIndex</code></td><td><a href="common/elem-index.html">common</a></td></tr>
+<tr><td><code>elemIndices</code></td><td><a href="common/elem-indices.html">common</a></td></tr>
+<tr><td><code>encodeBase</code></td><td><a href="common/encode-base.html">common</a></td></tr>
+<tr><td><code>encryptAlbam</code></td><td><a href="cripto/encrypt-albam.html">cripto</a></td></tr>
+<tr><td><code>encryptAtbah</code></td><td><a href="cripto/encrypt-atbah.html">cripto</a></td></tr>
+<tr><td><code>encryptAtbash</code></td><td><a href="cripto/encrypt-atbash.html">cripto</a></td></tr>
+<tr><td><code>encryptAvgad</code></td><td><a href="cripto/encrypt-avgad.html">cripto</a></td></tr>
+<tr><td><code>encryptCaesar</code></td><td><a href="cripto/encrypt-caesar.html">cripto</a></td></tr>
+<tr><td><code>encryptColumnar</code></td><td><a href="cripto/encrypt-columnar.html">cripto</a></td></tr>
+<tr><td><code>encryptPolibio</code></td><td><a href="cripto/encrypt-polibio.html">cripto</a></td></tr>
+<tr><td><code>encryptRailFence</code></td><td><a href="cripto/encrypt-rail-fence.html">cripto</a></td></tr>
+<tr><td><code>encryptVigenere</code></td><td><a href="cripto/encrypt-vigenere.html">cripto</a></td></tr>
+<tr><td><code>endsWith</code></td><td><a href="common/ends-with.html">common</a></td></tr>
+<tr><td><code>enqueue</code></td><td><a href="common/enqueue.html">common</a>, <a href="structures/enqueue.html">structures</a></td></tr>
+<tr><td><code>equality</code></td><td><a href="common/equality.html">common</a>, <a href="sets/equality.html">sets</a></td></tr>
+<tr><td><a name="LF"></a><code>factorial</code></td><td><a href="common/factorial.html">common</a>, <a href="stats/factorial.html">stats</a></td></tr>
+<tr><td><code>fibonacci</code></td><td><a href="common/fibonacci.html">common</a>, <a href="stats/fibonacci.html">stats</a></td></tr>
+<tr><td><code>fill</code></td><td><a href="common/fill.html">common</a></td></tr>
+<tr><td><code>filter</code></td><td><a href="common/filter.html">common</a></td></tr>
+<tr><td><code>final</code></td><td><a href="common/final.html">common</a></td></tr>
+<tr><td><code>find</code></td><td><a href="common/find.html">common</a></td></tr>
+<tr><td><code>findIndex</code></td><td><a href="common/find-index.html">common</a></td></tr>
+<tr><td><code>findIndices</code></td><td><a href="common/find-indices.html">common</a></td></tr>
+<tr><td><code>fix</code></td><td><a href="functional/fix.html">functional</a></td></tr>
+<tr><td><code>fixedPoint</code></td><td><a href="common/fixed-point.html">common</a></td></tr>
+<tr><td><code>flatten</code></td><td><a href="common/flatten.html">common</a></td></tr>
+<tr><td><code>flip</code></td><td><a href="common/flip.html">common</a></td></tr>
+<tr><td><code>flip3</code></td><td><a href="common/flip3.html">common</a></td></tr>
+<tr><td><code>foldEither</code></td><td><a href="common/fold-either.html">common</a>, <a href="maybe/fold-either.html">maybe</a></td></tr>
+<tr><td><code>foldl</code></td><td><a href="common/foldl.html">common</a></td></tr>
+<tr><td><code>foldl&#x27;</code></td><td><a href="common/foldl_p.html">common</a></td></tr>
+<tr><td><code>foldl1</code></td><td><a href="common/foldl1.html">common</a></td></tr>
+<tr><td><code>foldMap</code></td><td><a href="common/fold-map.html">common</a></td></tr>
+<tr><td><code>foldMap1</code></td><td><a href="common/fold-map1.html">common</a></td></tr>
+<tr><td><code>foldr</code></td><td><a href="common/foldr.html">common</a></td></tr>
+<tr><td><code>foldr1</code></td><td><a href="common/foldr1.html">common</a></td></tr>
+<tr><td><code>frequencies</code></td><td><a href="common/frequencies.html">common</a></td></tr>
+<tr><td><code>fromJust</code></td><td><a href="common/from-just.html">common</a>, <a href="maybe/from-just.html">maybe</a></td></tr>
+<tr><td><code>fromLeft</code></td><td><a href="common/from-left.html">common</a>, <a href="maybe/from-left.html">maybe</a></td></tr>
+<tr><td><code>fromList</code></td><td><a href="common/from-list.html">common</a>, <a href="sets/from-list.html">sets</a></td></tr>
+<tr><td><code>fromMaybe</code></td><td><a href="common/from-maybe.html">common</a>, <a href="maybe/from-maybe.html">maybe</a></td></tr>
+<tr><td><code>fromRight</code></td><td><a href="common/from-right.html">common</a>, <a href="maybe/from-right.html">maybe</a></td></tr>
+<tr><td><code>front</code></td><td><a href="common/front.html">common</a></td></tr>
+<tr><td><a name="LG"></a><code>gcdList</code></td><td><a href="stats/gcd-list.html">stats</a></td></tr>
+<tr><td><code>getPos</code></td><td><a href="common/get-pos.html">common</a></td></tr>
+<tr><td><code>gnomeSort</code></td><td><a href="sort/gnome-sort.html">sort</a></td></tr>
+<tr><td><code>group</code></td><td><a href="common/group.html">common</a></td></tr>
+<tr><td><code>groupBy</code></td><td><a href="common/group-by.html">common</a></td></tr>
+<tr><td><code>groupSort</code></td><td><a href="common/group-sort.html">common</a></td></tr>
+<tr><td><code>guard</code></td><td><a href="functional/guard.html">functional</a></td></tr>
+<tr><td><a name="LH"></a><code>head</code></td><td><a href="common/head.html">common</a></td></tr>
+<tr><td><code>heads</code></td><td><a href="common/heads.html">common</a></td></tr>
+<tr><td><code>histogram</code></td><td><a href="common/histogram.html">common</a></td></tr>
+<tr><td><a name="LI"></a><code>I</code></td><td><a href="combinators/-i.html">combinators</a></td></tr>
+<tr><td><code>identity</code></td><td><a href="common/identity.html">common</a></td></tr>
+<tr><td><code>identityMatrix</code></td><td><a href="common/identity-matrix.html">common</a></td></tr>
+<tr><td><code>index</code></td><td><a href="common/index.html">common</a></td></tr>
+<tr><td><code>indexOf</code></td><td><a href="common/index-of.html">common</a></td></tr>
+<tr><td><code>init</code></td><td><a href="common/init.html">common</a></td></tr>
+<tr><td><code>inits</code></td><td><a href="common/inits.html">common</a></td></tr>
+<tr><td><code>insert</code></td><td><a href="common/insert.html">common</a></td></tr>
+<tr><td><code>insertBy</code></td><td><a href="common/insert-by.html">common</a></td></tr>
+<tr><td><code>insertionSort</code></td><td><a href="sort/insertion-sort.html">sort</a></td></tr>
+<tr><td><code>intercalate</code></td><td><a href="common/intercalate.html">common</a></td></tr>
+<tr><td><code>intersect</code></td><td><a href="common/intersect.html">common</a>, <a href="sets/intersect.html">sets</a></td></tr>
+<tr><td><code>intersectBy</code></td><td><a href="common/intersect-by.html">common</a>, <a href="sets/intersect-by.html">sets</a></td></tr>
+<tr><td><code>intersperse</code></td><td><a href="common/intersperse.html">common</a></td></tr>
+<tr><td><code>iqr</code></td><td><a href="common/iqr.html">common</a>, <a href="stats/iqr.html">stats</a></td></tr>
+<tr><td><code>isError</code></td><td><a href="common/is-error.html">common</a>, <a href="maybe/is-error.html">maybe</a></td></tr>
+<tr><td><code>isInfixOf</code></td><td><a href="common/is-infix-of.html">common</a></td></tr>
+<tr><td><code>isJust</code></td><td><a href="common/is-just.html">common</a>, <a href="maybe/is-just.html">maybe</a></td></tr>
+<tr><td><code>isLeft</code></td><td><a href="common/is-left.html">common</a>, <a href="maybe/is-left.html">maybe</a></td></tr>
+<tr><td><code>isNothing</code></td><td><a href="common/is-nothing.html">common</a>, <a href="maybe/is-nothing.html">maybe</a></td></tr>
+<tr><td><code>isOk</code></td><td><a href="common/is-ok.html">common</a>, <a href="maybe/is-ok.html">maybe</a></td></tr>
+<tr><td><code>isPrefixOf</code></td><td><a href="common/is-prefix-of.html">common</a></td></tr>
+<tr><td><code>isPrime</code></td><td><a href="common/is-prime.html">common</a>, <a href="stats/is-prime.html">stats</a></td></tr>
+<tr><td><code>isRight</code></td><td><a href="common/is-right.html">common</a>, <a href="maybe/is-right.html">maybe</a></td></tr>
+<tr><td><code>isSubsequenceOf</code></td><td><a href="common/is-subsequence-of.html">common</a></td></tr>
+<tr><td><code>isSuffixOf</code></td><td><a href="common/is-suffix-of.html">common</a></td></tr>
+<tr><td><code>iterate</code></td><td><a href="common/iterate.html">common</a></td></tr>
+<tr><td><code>iterateN</code></td><td><a href="common/iterate-n.html">common</a></td></tr>
+<tr><td><code>iterateUntil</code></td><td><a href="common/iterate-until.html">common</a></td></tr>
+<tr><td><a name="LJ"></a><code>joinMaybe</code></td><td><a href="common/join-maybe.html">common</a>, <a href="maybe/join-maybe.html">maybe</a></td></tr>
+<tr><td><code>joinResult</code></td><td><a href="common/join-result.html">common</a>, <a href="maybe/join-result.html">maybe</a></td></tr>
+<tr><td><a name="LK"></a><code>K</code></td><td><a href="combinators/-k.html">combinators</a></td></tr>
+<tr><td><a name="LL"></a><code>last</code></td><td><a href="common/last.html">common</a></td></tr>
+<tr><td><code>lcmList</code></td><td><a href="stats/lcm-list.html">stats</a></td></tr>
+<tr><td><code>lefts</code></td><td><a href="common/lefts.html">common</a>, <a href="maybe/lefts.html">maybe</a></td></tr>
+<tr><td><code>length</code></td><td><a href="common/length.html">common</a></td></tr>
+<tr><td><code>lines</code></td><td><a href="common/lines.html">common</a></td></tr>
+<tr><td><code>listToMaybe</code></td><td><a href="common/list-to-maybe.html">common</a>, <a href="maybe/list-to-maybe.html">maybe</a></td></tr>
+<tr><td><code>listToTree</code></td><td><a href="trees/list-to-tree.html">trees</a></td></tr>
+<tr><td><code>lookup</code></td><td><a href="common/lookup.html">common</a></td></tr>
+<tr><td><a name="LM"></a><code>many</code></td><td><a href="common/many.html">common</a></td></tr>
+<tr><td><code>map</code></td><td><a href="common/map.html">common</a></td></tr>
+<tr><td><code>mapAccumL</code></td><td><a href="common/map-accum-l.html">common</a></td></tr>
+<tr><td><code>mapAccumR</code></td><td><a href="common/map-accum-r.html">common</a></td></tr>
+<tr><td><code>mapEither</code></td><td><a href="common/map-either.html">common</a>, <a href="maybe/map-either.html">maybe</a></td></tr>
+<tr><td><code>mapError</code></td><td><a href="common/map-error.html">common</a>, <a href="maybe/map-error.html">maybe</a></td></tr>
+<tr><td><code>mapLeft</code></td><td><a href="common/map-left.html">common</a>, <a href="maybe/map-left.html">maybe</a></td></tr>
+<tr><td><code>mapMatrix</code></td><td><a href="common/map-matrix.html">common</a></td></tr>
+<tr><td><code>mapMaybe</code></td><td><a href="common/map-maybe.html">common</a>, <a href="maybe/map-maybe.html">maybe</a></td></tr>
+<tr><td><code>mapMaybeDefault</code></td><td><a href="common/map-maybe-default.html">common</a>, <a href="maybe/map-maybe-default.html">maybe</a></td></tr>
+<tr><td><code>mapOk</code></td><td><a href="common/map-ok.html">common</a>, <a href="maybe/map-ok.html">maybe</a></td></tr>
+<tr><td><code>mapResult</code></td><td><a href="common/map-result.html">common</a>, <a href="maybe/map-result.html">maybe</a></td></tr>
+<tr><td><code>matrixMultiply</code></td><td><a href="common/matrix-multiply.html">common</a></td></tr>
+<tr><td><code>matrixPower</code></td><td><a href="common/matrix-power.html">common</a></td></tr>
+<tr><td><code>matrixVectorMultiply</code></td><td><a href="common/matrix-vector-multiply.html">common</a></td></tr>
+<tr><td><code>maximum</code></td><td><a href="common/maximum.html">common</a></td></tr>
+<tr><td><code>maximumBy</code></td><td><a href="common/maximum-by.html">common</a></td></tr>
+<tr><td><code>maximumOn</code></td><td><a href="common/maximum-on.html">common</a></td></tr>
+<tr><td><code>maybe</code></td><td><a href="common/maybe.html">common</a>, <a href="maybe/maybe.html">maybe</a></td></tr>
+<tr><td><code>maybeMap</code></td><td><a href="common/maybe-map.html">common</a>, <a href="maybe/maybe-map.html">maybe</a></td></tr>
+<tr><td><code>maybeToEither</code></td><td><a href="common/maybe-to-either.html">common</a>, <a href="maybe/maybe-to-either.html">maybe</a></td></tr>
+<tr><td><code>maybeToList</code></td><td><a href="common/maybe-to-list.html">common</a>, <a href="maybe/maybe-to-list.html">maybe</a></td></tr>
+<tr><td><code>mean</code></td><td><a href="common/mean.html">common</a>, <a href="stats/mean.html">stats</a></td></tr>
+<tr><td><code>median</code></td><td><a href="common/median.html">common</a>, <a href="stats/median.html">stats</a></td></tr>
+<tr><td><code>member</code></td><td><a href="common/member.html">common</a></td></tr>
+<tr><td><code>merge</code></td><td><a href="common/merge.html">common</a></td></tr>
+<tr><td><code>mergeSort</code></td><td><a href="sort/merge-sort.html">sort</a></td></tr>
+<tr><td><code>minimum</code></td><td><a href="common/minimum.html">common</a></td></tr>
+<tr><td><code>minimumBy</code></td><td><a href="common/minimum-by.html">common</a></td></tr>
+<tr><td><code>minimumOn</code></td><td><a href="common/minimum-on.html">common</a></td></tr>
+<tr><td><code>mode</code></td><td><a href="common/mode.html">common</a>, <a href="stats/mode.html">stats</a></td></tr>
+<tr><td><code>msort</code></td><td><a href="common/msort.html">common</a></td></tr>
+<tr><td><code>multiple</code></td><td><a href="common/multiple.html">common</a>, <a href="stats/multiple.html">stats</a></td></tr>
+<tr><td><code>multisetCombs</code></td><td><a href="common/multiset-combs.html">common</a>, <a href="stats/multiset-combs.html">stats</a></td></tr>
+<tr><td><code>multTable</code></td><td><a href="common/mult-table.html">common</a></td></tr>
+<tr><td><code>multTable&#x27;</code></td><td><a href="common/mult-table_p.html">common</a></td></tr>
+<tr><td><a name="LN"></a><code>notElem</code></td><td><a href="common/not-elem.html">common</a></td></tr>
+<tr><td><code>nub</code></td><td><a href="common/nub.html">common</a>, <a href="sets/nub.html">sets</a></td></tr>
+<tr><td><code>nubBy</code></td><td><a href="common/nub-by.html">common</a>, <a href="sets/nub-by.html">sets</a></td></tr>
+<tr><td><code>null</code></td><td><a href="common/null.html">common</a></td></tr>
+<tr><td><a name="LO"></a><code>oddEvenSort</code></td><td><a href="sort/odd-even-sort.html">sort</a></td></tr>
+<tr><td><code>on</code></td><td><a href="common/on.html">common</a></td></tr>
+<tr><td><code>orList</code></td><td><a href="common/or-list.html">common</a></td></tr>
+<tr><td><code>otherwise</code></td><td><a href="common/otherwise.html">common</a></td></tr>
+<tr><td><a name="LP"></a><code>pack</code></td><td><a href="common/pack.html">common</a></td></tr>
+<tr><td><code>packSort</code></td><td><a href="common/pack-sort.html">common</a></td></tr>
+<tr><td><code>pairwise</code></td><td><a href="common/pairwise.html">common</a></td></tr>
+<tr><td><code>partition</code></td><td><a href="common/partition.html">common</a></td></tr>
+<tr><td><code>partitionEithers</code></td><td><a href="common/partition-eithers.html">common</a>, <a href="maybe/partition-eithers.html">maybe</a></td></tr>
+<tr><td><code>pascal</code></td><td><a href="common/pascal.html">common</a>, <a href="stats/pascal.html">stats</a></td></tr>
+<tr><td><code>peek</code></td><td><a href="common/peek.html">common</a>, <a href="structures/peek.html">structures</a></td></tr>
+<tr><td><code>percentile</code></td><td><a href="common/percentile.html">common</a>, <a href="stats/percentile.html">stats</a></td></tr>
+<tr><td><code>perm</code></td><td><a href="common/perm.html">common</a>, <a href="stats/perm.html">stats</a></td></tr>
+<tr><td><code>perms</code></td><td><a href="common/perms.html">common</a></td></tr>
+<tr><td><code>permutations</code></td><td><a href="common/permutations.html">common</a></td></tr>
+<tr><td><code>pick</code></td><td><a href="common/pick.html">common</a></td></tr>
+<tr><td><code>pipe</code></td><td><a href="common/pipe.html">common</a></td></tr>
+<tr><td><code>pop</code></td><td><a href="common/pop.html">common</a>, <a href="structures/pop.html">structures</a></td></tr>
+<tr><td><code>powerset</code></td><td><a href="common/powerset.html">common</a></td></tr>
+<tr><td><code>prependAll</code></td><td><a href="common/prepend-all.html">common</a></td></tr>
+<tr><td><code>primeFactors</code></td><td><a href="common/prime-factors.html">common</a>, <a href="stats/prime-factors.html">stats</a></td></tr>
+<tr><td><code>primeLst</code></td><td><a href="common/prime-lst.html">common</a>, <a href="stats/prime-lst.html">stats</a></td></tr>
+<tr><td><code>print</code></td><td><a href="common/print.html">common</a></td></tr>
+<tr><td><code>product</code></td><td><a href="common/product.html">common</a></td></tr>
+<tr><td><code>push</code></td><td><a href="common/push.html">common</a>, <a href="structures/push.html">structures</a></td></tr>
+<tr><td><a name="LQ"></a><code>quartile</code></td><td><a href="common/quartile.html">common</a>, <a href="stats/quartile.html">stats</a></td></tr>
+<tr><td><code>quickSort</code></td><td><a href="sort/quick-sort.html">sort</a></td></tr>
+<tr><td><a name="LR"></a><code>range</code></td><td><a href="common/range.html">common</a></td></tr>
+<tr><td><code>rangeDown</code></td><td><a href="common/range-down.html">common</a></td></tr>
+<tr><td><code>rangeLst</code></td><td><a href="common/range-lst.html">common</a></td></tr>
+<tr><td><code>rangeStat</code></td><td><a href="common/range-stat.html">common</a>, <a href="stats/range-stat.html">stats</a></td></tr>
+<tr><td><code>rangeUp</code></td><td><a href="common/range-up.html">common</a></td></tr>
+<tr><td><code>rangeValue</code></td><td><a href="common/range-value.html">common</a>, <a href="stats/range-value.html">stats</a></td></tr>
+<tr><td><code>reduce</code></td><td><a href="common/reduce.html">common</a></td></tr>
+<tr><td><code>remove</code></td><td><a href="common/remove.html">common</a></td></tr>
+<tr><td><code>repeat</code></td><td><a href="common/repeat.html">common</a></td></tr>
+<tr><td><code>replace</code></td><td><a href="common/replace.html">common</a></td></tr>
+<tr><td><code>replaceAt</code></td><td><a href="common/replace-at.html">common</a></td></tr>
+<tr><td><code>replic</code></td><td><a href="common/replic.html">common</a></td></tr>
+<tr><td><code>replicate</code></td><td><a href="common/replicate.html">common</a></td></tr>
+<tr><td><code>returnMaybe</code></td><td><a href="common/return-maybe.html">common</a>, <a href="maybe/return-maybe.html">maybe</a></td></tr>
+<tr><td><code>returnResult</code></td><td><a href="common/return-result.html">common</a>, <a href="maybe/return-result.html">maybe</a></td></tr>
+<tr><td><code>reverse</code></td><td><a href="common/reverse.html">common</a></td></tr>
+<tr><td><code>rights</code></td><td><a href="common/rights.html">common</a>, <a href="maybe/rights.html">maybe</a></td></tr>
+<tr><td><code>rotate</code></td><td><a href="common/rotate.html">common</a></td></tr>
+<tr><td><code>rotateN</code></td><td><a href="common/rotate-n.html">common</a></td></tr>
+<tr><td><code>rotl</code></td><td><a href="common/rotl.html">common</a></td></tr>
+<tr><td><code>rotr</code></td><td><a href="common/rotr.html">common</a></td></tr>
+<tr><td><a name="LS"></a><code>scan</code></td><td><a href="common/scan.html">common</a></td></tr>
+<tr><td><code>scanl</code></td><td><a href="common/scanl.html">common</a></td></tr>
+<tr><td><code>scanl1</code></td><td><a href="common/scanl1.html">common</a></td></tr>
+<tr><td><code>scanr</code></td><td><a href="common/scanr.html">common</a></td></tr>
+<tr><td><code>scanr1</code></td><td><a href="common/scanr1.html">common</a></td></tr>
+<tr><td><code>segs</code></td><td><a href="common/segs.html">common</a></td></tr>
+<tr><td><code>select</code></td><td><a href="common/select.html">common</a></td></tr>
+<tr><td><code>selectionSort</code></td><td><a href="sort/selection-sort.html">sort</a></td></tr>
+<tr><td><code>setBuilderNotation</code></td><td><a href="common/set-builder-notation.html">common</a></td></tr>
+<tr><td><code>singleton</code></td><td><a href="common/singleton.html">common</a></td></tr>
+<tr><td><code>slice</code></td><td><a href="common/slice.html">common</a></td></tr>
+<tr><td><code>sliding</code></td><td><a href="common/sliding.html">common</a></td></tr>
+<tr><td><code>snoc</code></td><td><a href="common/snoc.html">common</a></td></tr>
+<tr><td><code>sort</code></td><td><a href="common/sort.html">common</a></td></tr>
+<tr><td><code>sortBy</code></td><td><a href="common/sort-by.html">common</a></td></tr>
+<tr><td><code>sortOn</code></td><td><a href="common/sort-on.html">common</a></td></tr>
+<tr><td><code>span</code></td><td><a href="common/span.html">common</a></td></tr>
+<tr><td><code>split</code></td><td><a href="common/split.html">common</a></td></tr>
+<tr><td><code>splitAt</code></td><td><a href="common/split-at.html">common</a></td></tr>
+<tr><td><code>splitEvery</code></td><td><a href="common/split-every.html">common</a></td></tr>
+<tr><td><code>splitOn</code></td><td><a href="common/split-on.html">common</a></td></tr>
+<tr><td><code>start</code></td><td><a href="common/start.html">common</a></td></tr>
+<tr><td><code>startsWith</code></td><td><a href="common/starts-with.html">common</a></td></tr>
+<tr><td><code>stddev</code></td><td><a href="common/stddev.html">common</a>, <a href="stats/stddev.html">stats</a></td></tr>
+<tr><td><code>stripPrefix</code></td><td><a href="common/strip-prefix.html">common</a></td></tr>
+<tr><td><code>subsequences</code></td><td><a href="common/subsequences.html">common</a></td></tr>
+<tr><td><code>subset</code></td><td><a href="common/subset.html">common</a>, <a href="sets/subset.html">sets</a></td></tr>
+<tr><td><code>subtract</code></td><td><a href="common/subtract.html">common</a></td></tr>
+<tr><td><code>sum</code></td><td><a href="common/sum.html">common</a></td></tr>
+<tr><td><code>sumDigits</code></td><td><a href="common/sum-digits.html">common</a></td></tr>
+<tr><td><code>swapEither</code></td><td><a href="common/swap-either.html">common</a>, <a href="maybe/swap-either.html">maybe</a></td></tr>
+<tr><td><a name="LT"></a><code>tail</code></td><td><a href="common/tail.html">common</a></td></tr>
+<tr><td><code>tails</code></td><td><a href="common/tails.html">common</a></td></tr>
+<tr><td><code>take</code></td><td><a href="common/take.html">common</a></td></tr>
+<tr><td><code>takeEnd</code></td><td><a href="common/take-end.html">common</a></td></tr>
+<tr><td><code>takeWhile</code></td><td><a href="common/take-while.html">common</a></td></tr>
+<tr><td><code>tokenize</code></td><td><a href="common/tokenize.html">common</a></td></tr>
+<tr><td><code>toUpperStr</code></td><td><a href="cripto/to-upper-str.html">cripto</a></td></tr>
+<tr><td><code>transpose</code></td><td><a href="common/transpose.html">common</a></td></tr>
+<tr><td><code>treeAll</code></td><td><a href="trees/tree-all.html">trees</a></td></tr>
+<tr><td><code>treeAny</code></td><td><a href="trees/tree-any.html">trees</a></td></tr>
+<tr><td><code>treeCountLeaves</code></td><td><a href="trees/tree-count-leaves.html">trees</a></td></tr>
+<tr><td><code>treeDelete</code></td><td><a href="trees/tree-delete.html">trees</a></td></tr>
+<tr><td><code>treeEmpty</code></td><td><a href="trees/tree-empty.html">trees</a></td></tr>
+<tr><td><code>treeFilter</code></td><td><a href="trees/tree-filter.html">trees</a></td></tr>
+<tr><td><code>treeFold</code></td><td><a href="trees/tree-fold.html">trees</a></td></tr>
+<tr><td><code>treeHeight</code></td><td><a href="trees/tree-height.html">trees</a></td></tr>
+<tr><td><code>treeInorder</code></td><td><a href="trees/tree-inorder.html">trees</a></td></tr>
+<tr><td><code>treeInsert</code></td><td><a href="trees/tree-insert.html">trees</a></td></tr>
+<tr><td><code>treeLeaves</code></td><td><a href="trees/tree-leaves.html">trees</a></td></tr>
+<tr><td><code>treeLeft</code></td><td><a href="trees/tree-left.html">trees</a></td></tr>
+<tr><td><code>treeLevelorder</code></td><td><a href="trees/tree-levelorder.html">trees</a></td></tr>
+<tr><td><code>treeMap</code></td><td><a href="trees/tree-map.html">trees</a></td></tr>
+<tr><td><code>treeMirror</code></td><td><a href="trees/tree-mirror.html">trees</a></td></tr>
+<tr><td><code>treePostorder</code></td><td><a href="trees/tree-postorder.html">trees</a></td></tr>
+<tr><td><code>treePreorder</code></td><td><a href="trees/tree-preorder.html">trees</a></td></tr>
+<tr><td><code>treeRight</code></td><td><a href="trees/tree-right.html">trees</a></td></tr>
+<tr><td><code>treeRoot</code></td><td><a href="trees/tree-root.html">trees</a></td></tr>
+<tr><td><code>treeSearch</code></td><td><a href="trees/tree-search.html">trees</a></td></tr>
+<tr><td><code>treeSingleton</code></td><td><a href="trees/tree-singleton.html">trees</a></td></tr>
+<tr><td><code>treeSize</code></td><td><a href="trees/tree-size.html">trees</a></td></tr>
+<tr><td><code>treeSort</code></td><td><a href="sort/tree-sort.html">sort</a></td></tr>
+<tr><td><code>treeToList</code></td><td><a href="trees/tree-to-list.html">trees</a></td></tr>
+<tr><td><code>trim</code></td><td><a href="common/trim.html">common</a></td></tr>
+<tr><td><code>trimLeft</code></td><td><a href="common/trim-left.html">common</a></td></tr>
+<tr><td><code>trimRight</code></td><td><a href="common/trim-right.html">common</a></td></tr>
+<tr><td><a name="LU"></a><code>uncons</code></td><td><a href="common/uncons.html">common</a></td></tr>
+<tr><td><code>uncurry</code></td><td><a href="common/uncurry.html">common</a></td></tr>
+<tr><td><code>uncurry3</code></td><td><a href="common/uncurry3.html">common</a></td></tr>
+<tr><td><code>unfold</code></td><td><a href="common/unfold.html">common</a></td></tr>
+<tr><td><code>unfoldr</code></td><td><a href="common/unfoldr.html">common</a></td></tr>
+<tr><td><code>union</code></td><td><a href="common/union.html">common</a>, <a href="sets/union.html">sets</a></td></tr>
+<tr><td><code>unionBy</code></td><td><a href="common/union-by.html">common</a>, <a href="sets/union-by.html">sets</a></td></tr>
+<tr><td><code>unique</code></td><td><a href="common/unique.html">common</a>, <a href="sets/unique.html">sets</a></td></tr>
+<tr><td><code>unless</code></td><td><a href="functional/unless.html">functional</a></td></tr>
+<tr><td><code>unlines</code></td><td><a href="common/unlines.html">common</a></td></tr>
+<tr><td><code>unsnoc</code></td><td><a href="common/unsnoc.html">common</a></td></tr>
+<tr><td><code>until</code></td><td><a href="common/until.html">common</a></td></tr>
+<tr><td><code>unwords</code></td><td><a href="common/unwords.html">common</a></td></tr>
+<tr><td><code>unzip</code></td><td><a href="common/unzip.html">common</a></td></tr>
+<tr><td><code>unzip3</code></td><td><a href="common/unzip3.html">common</a></td></tr>
+<tr><td><code>unzip4</code></td><td><a href="common/unzip4.html">common</a></td></tr>
+<tr><td><code>unzip5</code></td><td><a href="common/unzip5.html">common</a></td></tr>
+<tr><td><code>unzip6</code></td><td><a href="common/unzip6.html">common</a></td></tr>
+<tr><td><code>unzip7</code></td><td><a href="common/unzip7.html">common</a></td></tr>
+<tr><td><a name="LV"></a><code>variance</code></td><td><a href="common/variance.html">common</a>, <a href="stats/variance.html">stats</a></td></tr>
+<tr><td><a name="LW"></a><code>W</code></td><td><a href="combinators/-w.html">combinators</a></td></tr>
+<tr><td><code>when</code></td><td><a href="functional/when.html">functional</a></td></tr>
+<tr><td><code>while</code></td><td><a href="common/while.html">common</a></td></tr>
+<tr><td><code>windows</code></td><td><a href="common/windows.html">common</a></td></tr>
+<tr><td><code>words</code></td><td><a href="common/words.html">common</a></td></tr>
+<tr><td><a name="LY"></a><code>Y</code></td><td><a href="combinators/-y.html">combinators</a></td></tr>
+<tr><td><a name="LZ"></a><code>zip</code></td><td><a href="common/zip.html">common</a></td></tr>
+<tr><td><code>zip3</code></td><td><a href="common/zip3.html">common</a></td></tr>
+<tr><td><code>zip4</code></td><td><a href="common/zip4.html">common</a></td></tr>
+<tr><td><code>zip5</code></td><td><a href="common/zip5.html">common</a></td></tr>
+<tr><td><code>zip6</code></td><td><a href="common/zip6.html">common</a></td></tr>
+<tr><td><code>zip7</code></td><td><a href="common/zip7.html">common</a></td></tr>
+<tr><td><code>zipWith</code></td><td><a href="common/zip-with.html">common</a></td></tr>
+<tr><td><code>zipWith3</code></td><td><a href="common/zip-with3.html">common</a></td></tr>
+<tr><td><code>zipWith4</code></td><td><a href="common/zip-with4.html">common</a></td></tr>
+<tr><td><code>zipWith5</code></td><td><a href="common/zip-with5.html">common</a></td></tr>
+<tr><td><code>zipWith6</code></td><td><a href="common/zip-with6.html">common</a></td></tr>
+<tr><td><code>zipWith7</code></td><td><a href="common/zip-with7.html">common</a></td></tr>
+</table><div class="mini">Hope NG — Guía de referencia de las bibliotecas (hope/libs). Los ejemplos se ejecutaron en el intérprete y las salidas mostradas son las obtenidas.</div></div></body></html>

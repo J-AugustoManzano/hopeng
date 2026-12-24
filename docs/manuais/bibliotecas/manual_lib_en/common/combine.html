@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>combine — common</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.45;color:#111;background:#fff;margin:0}
+.topo{background:#17375e;color:#fff;padding:10px 18px;font-size:16px}
+.topo a{color:#cfe3ff;text-decoration:none}
+.topo b{color:#fff}
+.mods{background:#e8eef6;border-bottom:1px solid #b9c7da;padding:8px 18px;font-size:16px}
+.mods a{margin-right:14px;color:#17375e;text-decoration:none;white-space:nowrap}
+.mods a.atual{font-weight:bold;text-decoration:underline}
+.corpo{padding:16px;max-width:1200px}
+h1{font-size:28px;margin:6px 0 12px}
+h2{font-size:22px;margin:22px 0 8px;color:#17375e}
+table.ref{border-collapse:collapse;width:100%;margin-bottom:8px}
+table.ref th{background:#17375e;color:#fff;text-align:left;padding:7px 10px;font-size:16px}
+table.ref td{border:1px solid #b9c7da;padding:8px 10px;vertical-align:top}
+table.ex{border-collapse:collapse;width:100%}
+table.ex td{border:1px solid #d3dbe7;padding:7px 10px;vertical-align:top}
+td.rot{width:90px;background:#f2f5fa;font-weight:bold;color:#17375e}
+code,pre{font-family:Consolas,"Courier New",monospace;font-size:17px}
+pre{margin:0;white-space:pre-wrap;word-break:break-word}
+.tipo{color:#555}
+.nota{background:#fff4d6;border:1px solid #e3c36b;padding:8px 10px;margin:10px 0}
+.mini{font-size:14px;color:#555;margin-top:24px;border-top:1px solid #ccc;padding-top:8px}
+.nav2{margin:14px 0;font-size:16px}
+a{color:#0b4a9b}
+table.lista td.f{white-space:nowrap}
+.letra{display:inline-block;margin:0 4px 4px 0}
+</style></head><body>
+<div class="topo"><a href="../index.html">Hope NG</a> &gt; <a href="../index.html">Reference</a> &gt; <a href="_indice.html">common</a> &gt; <b>combine</b></div>
+<div class="mods"><a href="../index.html">Home</a> | Libraries: <a href="../combinators/_indice.html">combinators</a><a href="../common/_indice.html" class=atual>common</a><a href="../cripto/_indice.html">cripto</a><a href="../functional/_indice.html">functional</a><a href="../maybe/_indice.html">maybe</a><a href="../sets/_indice.html">sets</a><a href="../sort/_indice.html">sort</a><a href="../stats/_indice.html">stats</a><a href="../structures/_indice.html">structures</a><a href="../trees/_indice.html">trees</a></div>
+<div class="corpo">
+<h1>combine</h1>
+<table class="ref"><tr><th>Library</th><th>Function</th><th>Type</th><th>Operation type</th></tr>
+<tr><td><a href="_indice.html">common</a></td><td><code><b>combine</b></code></td><td><code>list alpha # list (list alpha) -&gt; list (list alpha)</code></td><td>Combinatorics</td></tr></table>
+<h2>Description</h2><p>Combines each element of the first list with each list of the second, placing the element at the front of the list.</p>
+<h2>Related functions</h2>
+<p><a href="cartesian-product.html"><code>cartesianProduct</code></a>, <a href="prepend-all.html"><code>prependAll</code></a></p>
+<h2>Examples</h2>
+<table class="ex"><tr><td class="rot">Input</td><td><pre>combine ([1, 2], [[3], [4]])</pre></td></tr><tr><td class="rot">Output</td><td><pre>[[1, 3], [1, 4], [2, 3], [2, 4]] <span class="tipo">: list (list num)</span></pre></td></tr></table><br>
+<div class="nav2">&larr; <a href="comb.html"><code>comb</code></a> &nbsp; | &nbsp; <a href="_indice.html">index of common</a> &nbsp; | &nbsp; <a href="combs.html"><code>combs</code></a> &rarr;</div><div class="mini">Hope NG — Library reference guide (hope/libs). The examples were run in the interpreter and the outputs shown are the ones obtained.</div></div></body></html>

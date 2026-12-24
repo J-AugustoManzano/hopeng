@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Hope NG — Programação Funcional</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hope NG é uma linguagem de programação experimental e funcional pura, desenvolvida por Augusto Manzano como continuidade da linguagem HOPE, apresentada em 1978.">
+    <meta name="keywords" content="Hope NG, linguagem de programação, programação funcional, paradigma funcional, linguagens experimentais, Augusto Manzano">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Augusto Manzano">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Hope NG — Linguagem de Programação Funcional">
+    <meta property="og:description" content="Conheça a Hope NG, uma linguagem funcional pura que dá continuidade à história de HOPE, voltada ao ensino e à imersão no paradigma declarativo.">
+    <meta property="og:image" content="Bandeiras.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:         #0d1117;
+            --bg-card:    #161b22;
+            --bg-code:    #1a1f27;
+            --border:     #21262d;
+            --border-acc: #238636;
+            --text:       #c9d1d9;
+            --text-dim:   #8b949e;
+            --text-head:  #e6edf3;
+            --acc-green:  #238636;
+            --acc-blue:   #58a6ff;
+            --acc-gold:   #d29922;
+            --font-disp:  'Cinzel', serif;
+            --font-body:  'Lora', serif;
+            --font-mono:  'JetBrains Mono', monospace;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            line-height: 1.85;
+            overflow-x: hidden;
+        }
+
+        /* ── HEADER IMAGE ── */
+        .hero-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: brightness(0.75);
+        }
+
+        /* ── NAV ── */
+        .nav-bar {
+            background: var(--bg-card);
+            border-bottom: 2px solid var(--acc-green);
+            padding: 12px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-logo {
+            font-family: var(--font-disp);
+            font-size: 1.1rem;
+            color: var(--text-head);
+            letter-spacing: 2px;
+        }
+        .lang-select {
+            background: var(--bg);
+            color: var(--acc-blue);
+            border: 1px solid var(--acc-blue);
+            border-radius: 3px;
+            padding: 6px 12px;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .lang-select:hover { background: #161e2e; }
+
+        /* ── CONTAINER ── */
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+
+        /* ── LANGUAGE SECTIONS ── */
+        .lang-content { display: none; }
+        .lang-content.active { display: block; }
+
+        /* ── HEADER TITLE ── */
+        .header-title {
+            text-align: center;
+            margin-bottom: 56px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--border);
+        }
+        .header-title h1 {
+            font-family: var(--font-disp);
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 700;
+            color: var(--text-head);
+            line-height: 1;
+            letter-spacing: 4px;
+        }
+        .header-title .version-tag {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--acc-green);
+            border: 1px solid var(--acc-green);
+            border-radius: 2px;
+            padding: 2px 8px;
+            margin: 12px 0 8px;
+            letter-spacing: 1px;
+        }
+        .header-title h2 {
+            font-family: var(--font-disp);
+            font-size: clamp(0.95rem, 2.5vw, 1.4rem);
+            font-weight: 400;
+            color: var(--acc-blue);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 8px;
+        }
+
+        /* ── PROSE ── */
+        .prose p {
+            margin-bottom: 1.4rem;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .prose h3 {
+            font-family: var(--font-disp);
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--acc-gold);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin: 2.5rem 0 1rem;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* ── TIMELINE ── */
+        .timeline {
+            margin: 2rem 0;
+            border-left: 2px solid var(--border-acc);
+            padding-left: 24px;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.6rem;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--acc-green);
+            border: 2px solid var(--bg);
+        }
+        .timeline-year {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--acc-green);
+            letter-spacing: 1px;
+        }
+        .timeline-text {
+            color: var(--text);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ── DOWNLOAD ── */
+        .download-section {
+            margin-top: 48px;
+            padding: 28px 32px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            border-top: 3px solid var(--acc-green);
+        }
+        .download-section h3 {
+            font-family: var(--font-disp);
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--text-head);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .download-grid {
+            display: grid;
+            gap: 10px;
+        }
+        .download-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--acc-blue);
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .download-link:hover {
+            border-color: var(--acc-blue);
+            background: #161e2e;
+        }
+        .download-link .icon {
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .download-link.disabled {
+            color: var(--text-dim);
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+        .download-link.disabled:hover {
+            border-color: var(--border);
+            background: transparent;
+        }
+        .badge {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            padding: 2px 6px;
+            border-radius: 2px;
+            letter-spacing: 0.5px;
+        }
+        .badge-available { background: #0d2818; color: var(--acc-green); border: 1px solid var(--acc-green); }
+        .badge-soon { background: #1a1506; color: var(--acc-gold); border: 1px solid var(--acc-gold); }
+
+        /* ── FOOTER ── */
+        .page-footer {
+            margin-top: 56px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-dim);
+        }
+        .page-footer p {
+            font-size: 0.78rem;
+            line-height: 1.65;
+            margin-bottom: 3px;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 600px) {
+            .nav-bar { padding: 12px 20px; }
+            .container { padding: 32px 16px 60px; }
+            .download-section { padding: 20px 20px; }
+            .prose p { text-align: left; }
+        }
+    </style>
+
+    <script>
+        function changeLang() {
+            var sel = document.getElementById("langSelect").value;
+            document.querySelectorAll(".lang-content").forEach(function(el) {
+                el.classList.remove("active");
+            });
+            var target = document.getElementById("content-" + sel);
+            if (target) target.classList.add("active");
+        }
+    </script>
+</head>
+<body>
+
+<img src="Bandeiras.png" class="hero-image" alt="Bandeiras da Escócia, Inglaterra, Nova Zelândia, Rússia, Estados Unidos e Brasil">
+
+<nav class="nav-bar">
+    <span class="nav-logo">Hope NG</span>
+    <select id="langSelect" class="lang-select" onchange="changeLang()">
+        <option value="pt-br">Português (BR)</option>
+        <option value="pt-pt">Português (PT)</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="it">Italiano</option>
+        <option value="ru">Русский</option>
+    </select>
+</nav>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  PT-BR                                                     -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="content-pt-br" class="lang-content active">
+    <div class="header-title">
+        <h1>Hope NG</h1>
+        <div class="version-tag">v0.18.19-rc.2612.23</div>
+        <h2>Programação Funcional</h2>
+    </div>
+    <div class="prose">
+        <h3>Origem</h3>
+        <p>A linguagem HOPE — grafada originalmente em letras maiúsculas — ocupa lugar importante na história do paradigma declarativo funcional. Apresentada em 1978 por Rod Burstall e Donald Sannella, da Universidade de Edimburgo (Escócia, Reino Unido), e por David MacQueen, todos da Universidade de Edimburgo, a linguagem surgiu das pesquisas sobre linguagens funcionais, sistemas de tipos e formas matemáticas de representar programas. O nome vem de Hope Park Square, local onde ficava o Departamento de Ciência da Computação de Edimburgo, responsável pelo seu desenvolvimento.</p>
+        <p>As origens da linguagem decorrem dos trabalhos de Rod Burstall e John Darlington sobre transformação de programas, estudos que usavam uma linguagem equacional simples de primeira ordem, na qual programas eram descritos por definições e equações. Buscando ampliar essas ideias, Burstall criou a linguagem NPL, que introduziu mecanismos para definição de tipos de dados e correspondência de padrões. Sobre essa base, MacQueen e Burstall, acompanhados por Sannella, incorporaram tipos polimórficos e funções de primeira classe inspiradas em LCF/ML (Logic for Computable Functions / Meta Language), desenvolvida por Robin Milner na Universidade de Edimburgo durante os anos 1970. O resultado foi o nascimento da linguagem HOPE.</p>
+        <p>Desde o início, HOPE foi pensada para aproximar programação e notação matemática. Em vez de depender da alteração sucessiva de estados, como ocorre nas linguagens imperativas, adotou um modelo baseado na avaliação de expressões e na aplicação de funções. Nesse ambiente ganharam espaço conceitos como tipos de dados algébricos, polimorfismo, funções de ordem superior, correspondência de padrões e recursão, recursos que mais tarde se tornariam parte do repertório comum das linguagens funcionais.</p>
+
+        <h3>Evolução</h3>
+        <p>A evolução técnica da linguagem aconteceu por meio de diferentes implementações. A versão original, desenvolvida em Edimburgo, utilizava avaliação estrita (strict evaluation), exigindo que os argumentos fossem avaliados antes da aplicação das funções.</p>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-year">1978</div>
+                <div class="timeline-text">HOPE original — Rod Burstall, Donald Sannella e David MacQueen (Universidade de Edimburgo).</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1986</div>
+                <div class="timeline-text">HOPE+ — Thanos Vassilakis, a partir do interpretador IC-HOPE, criado no Imperial College de Londres em projeto conjunto com a British Telecom e a International Computers Limited (ICL). Introduziu controle explícito da estratégia de avaliação e a construção <em>where</em>.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1990</div>
+                <div class="timeline-text">Hope++ — Imperial College de Londres, projeto Alvey Flagship. Acrescentou sistema básico de módulos, números reais, vetores, correspondência de padrões e avaliação preguiçosa.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1994</div>
+                <div class="timeline-text">Hope+C — Imperial College de Londres, projeto Alvey Flagship. Introduziu entrada e saída baseada em continuations, corrotinas e outros recursos de programação concorrente, voltada a estações Sun-3.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1996</div>
+                <div class="timeline-text">Massey Hope+C — Massey University, Nova Zelândia. Deu continuidade à ramificação Hope+C.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1999</div>
+                <div class="timeline-text">Concurrent Massey Hope+C — Massey University, Nova Zelândia. Ampliou os mecanismos de concorrência.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2000</div>
+                <div class="timeline-text">Implementação em C com avaliação preguiçosa por padrão — Ross Paterson, City University de Londres, para sistemas Linux. Tornou-se referência para o estudo e a preservação de HOPE.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2007</div>
+                <div class="timeline-text">Hopeless — Alexander Shabarshin. Extensão do interpretador de Paterson, com recursos como acesso a base de dados e uso como linguagem de scripting.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2012</div>
+                <div class="timeline-text">Hope for Windows — Marco Alfaro. Porte da implementação de Paterson para o sistema operacional Windows.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2020–2027</div>
+                <div class="timeline-text">Hope NG — Augusto Manzano, IFSP. Escrita em Rust, baseada nos fundamentos de Hope+ e influenciada pelos trabalhos de Paterson e Alfaro.</div>
+            </div>
+        </div>
+
+        <h3>Influência</h3>
+        <p>Embora HOPE não tenha alcançado adoção ampla fora do meio acadêmico, muitos dos conceitos que reuniu — tipos algébricos, correspondência de padrões, definições equacionais de funções e inferência de tipos — influenciaram diretamente linguagens posteriores, especialmente Miranda e, mais tarde, Haskell. Parte dessas ideias também apareceu na evolução da família ML, representada por linguagens como SML e OCaml. Hoje, vários desses fundamentos continuam presentes em linguagens modernas como Haskell, Scala, Rust, Elixir e Swift.</p>
+
+        <h3>Hope NG</h3>
+        <p>Depois de um período sem novas implementações, o estudo e a experimentação com a linguagem Hope voltaram a ser retomados no século XXI. Nesse contexto surgiu o projeto Hope NG (Hope Next Generation), desenvolvido a partir de 2020 pelo professor Augusto Manzano, do Instituto Federal de São Paulo (IFSP), e concluído em 2027. Escrita em linguagem Rust, a Hope NG é baseada nos fundamentos de Hope+ e influenciada pelos trabalhos de Paterson e Alfaro. O projeto preserva as características centrais da linguagem, como a orientação funcional e a tipagem de dados, ao mesmo tempo em que incorpora recursos voltados ao uso contemporâneo: suporte à internacionalização, ambiente integrado para edição e execução de scripts, mecanismos explícitos de entrada e saída, como input e output, opções de cores para usuários com daltonismo, interface em oito idiomas e editor de funções em tela cheia.</p>
+        <p>A proposta da Hope NG não é substituir as implementações históricas da linguagem, mas dar continuidade ao projeto por meio de uma implementação contemporânea, voltada principalmente ao estudo, à experimentação e ao ensino de programação funcional.</p>
+        <p>Nesse sentido, Hope NG representa uma investigação sobre a continuidade de uma linguagem funcional histórica: quais características devem ser preservadas e quais podem ser modificadas para torná-la adequada a um ambiente de desenvolvimento atual. A proposta não é apenas reproduzir uma implementação histórica, mas explorar a evolução da linguagem mantendo seus fundamentos reconhecíveis.</p>
+    </div>
+
+    <div class="download-section">
+        <h3>Downloads</h3>
+        <div class="download-grid">
+            <a href="https://github.com/J-AugustoManzano/hopeng/releases/latest" class="download-link">
+                <span class="icon">⊞</span>
+                <span>Interpretador Hope NG para Windows</span>
+                <span class="badge badge-available">DISPONÍVEL</span>
+            </a>
+            <a href="https://github.com/J-AugustoManzano/hopeng/releases/latest" class="download-link">
+                <span class="icon">🐧</span>
+                <span>Interpretador Hope NG para Linux</span>
+                <span class="badge badge-available">DISPONÍVEL</span>
+            </a>
+            <a href="manuais/tutorial-bailey/ptbr/tutor_bailey_br.pdf" class="download-link">
+                <span class="icon">📘</span>
+                <span>Tutorial Hope NG</span>
+                <span class="badge badge-available">DISPONÍVEL</span>
+            </a>
+            <a href="manuais/hope-ng/manual_hope_ng_ptbr/manual_hope_ng_ptbr.html" class="download-link">
+                <span class="icon">📗</span>
+                <span>Guia de referência</span>
+                <span class="badge badge-available">DISPONÍVEL</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <p>Hope NG é uma marca/produto em formato Freeware.</p>
+        <p>Registrado no INPI sob o número BR 51 2026 012920-6.</p>
+        <p>Autoria de Augusto Manzano.</p>
+        <p>Todos os direitos da comunidade reservados.</p>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  PT-PT                                                     -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="content-pt-pt" class="lang-content">
+    <div class="header-title">
+        <h1>Hope NG</h1>
+        <div class="version-tag">v0.18.19-rc.2612.23</div>
+        <h2>Programação Funcional</h2>
+    </div>
+    <div class="prose">
+        <h3>Origem</h3>
+        <p>A linguagem HOPE — grafada originalmente em maiúsculas — ocupa um lugar importante na história do paradigma declarativo funcional. Apresentada em 1978 por Rod Burstall e Donald Sannella, da Universidade de Edimburgo (Escócia, Reino Unido), e por David MacQueen, todos da Universidade de Edimburgo, a linguagem nasceu de investigações sobre linguagens funcionais, sistemas de tipos e formas matemáticas de representar programas. O nome vem de Hope Park Square, local onde funcionava o Departamento de Informática de Edimburgo, responsável pelo seu desenvolvimento.</p>
+        <p>As origens da linguagem remontam aos trabalhos de Rod Burstall e John Darlington sobre transformação de programas, estudos que utilizavam uma linguagem equacional simples de primeira ordem, na qual os programas eram descritos por definições e equações. Procurando ampliar essas ideias, Burstall criou a linguagem NPL, que introduziu mecanismos para a definição de tipos de dados e a correspondência de padrões. Sobre essa base, MacQueen e Burstall, acompanhados por Sannella, incorporaram tipos polimórficos e funções de primeira classe inspiradas em LCF/ML (Logic for Computable Functions / Meta Language), desenvolvida por Robin Milner na Universidade de Edimburgo durante os anos 1970. O resultado foi o nascimento da linguagem HOPE.</p>
+        <p>Desde o início, HOPE foi concebida para aproximar a programação da notação matemática. Em vez de depender da alteração sucessiva de estados, como acontece nas linguagens imperativas, adoptou um modelo baseado na avaliação de expressões e na aplicação de funções. Nesse ambiente ganharam relevância conceitos como tipos de dados algébricos, polimorfismo, funções de ordem superior, correspondência de padrões e recursão — características que mais tarde passariam a integrar o repertório comum das linguagens funcionais.</p>
+
+        <h3>Evolução</h3>
+        <p>A evolução técnica da linguagem deu-se através de diferentes implementações. A versão original, desenvolvida em Edimburgo, utilizava avaliação estrita (strict evaluation), exigindo que os argumentos fossem avaliados antes da aplicação das funções.</p>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-year">1978</div>
+                <div class="timeline-text">HOPE original — Rod Burstall, Donald Sannella e David MacQueen (Universidade de Edimburgo).</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1986</div>
+                <div class="timeline-text">HOPE+ — Thanos Vassilakis, a partir do interpretador IC-HOPE, criado no Imperial College de Londres num projecto conjunto com a British Telecom e a International Computers Limited (ICL). Introduziu controlo explícito da estratégia de avaliação e a construção <em>where</em>.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1990</div>
+                <div class="timeline-text">Hope++ — Imperial College de Londres, projecto Alvey Flagship. Acrescentou um sistema básico de módulos, números reais, vectores, correspondência de padrões e avaliação preguiçosa.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1994</div>
+                <div class="timeline-text">Hope+C — Imperial College de Londres, projecto Alvey Flagship. Introduziu entrada e saída baseada em continuations, corrotinas e outros recursos de programação concorrente, destinada a estações Sun-3.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1996</div>
+                <div class="timeline-text">Massey Hope+C — Massey University, Nova Zelândia. Deu continuidade à ramificação Hope+C.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1999</div>
+                <div class="timeline-text">Concurrent Massey Hope+C — Massey University, Nova Zelândia. Ampliou os mecanismos de concorrência.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2000</div>
+                <div class="timeline-text">Implementação em C com avaliação preguiçosa por omissão — Ross Paterson, City University de Londres, para sistemas Linux. Tornou-se referência para o estudo e a preservação de HOPE.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2007</div>
+                <div class="timeline-text">Hopeless — Alexander Shabarshin. Extensão do interpretador de Paterson, com recursos como acesso a base de dados e uso como linguagem de scripting.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2012</div>
+                <div class="timeline-text">Hope for Windows — Marco Alfaro. Adaptação da implementação de Paterson para o sistema operativo Windows.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2020–2027</div>
+                <div class="timeline-text">Hope NG — Augusto Manzano, IFSP. Escrita em Rust, baseada nos fundamentos de Hope+ e influenciada pelos trabalhos de Paterson e Alfaro.</div>
+            </div>
+        </div>
+
+        <h3>Influência</h3>
+        <p>Embora HOPE não tenha alcançado adopção ampla fora do meio académico, muitos dos conceitos que explorou influenciaram directamente linguagens posteriores, em especial Miranda e, mais tarde, Haskell. Parte dessas ideias surgiu também na evolução da família ML, representada por linguagens como SML e OCaml. Hoje, vários desses fundamentos permanecem presentes em linguagens modernas como Haskell, Scala, Rust, Elixir e Swift.</p>
+
+        <h3>Hope NG</h3>
+        <p>Depois de um período sem novas implementações, o estudo e a experimentação com a linguagem Hope foram retomados no século XXI. Nesse contexto surgiu o projecto Hope NG (Hope Next Generation), desenvolvido a partir de 2020 pelo professor Augusto Manzano, do Instituto Federal de São Paulo (IFSP), e concluído em 2027. Escrita em Rust, a Hope NG baseia-se nos fundamentos de Hope+ e é influenciada pelos trabalhos de Paterson e Alfaro. O projecto preserva as características centrais da linguagem, como a orientação funcional e a tipagem de dados, incorporando ao mesmo tempo recursos voltados para o uso contemporâneo: suporte à internacionalização, ambiente integrado para edição e execução de scripts, mecanismos explícitos de entrada e saída, como input e output, opções de cores para utilizadores com daltonismo, interface em oito idiomas e editor de funções em ecrã inteiro.</p>
+        <p>A proposta da Hope NG não é substituir as implementações históricas da linguagem, mas dar continuidade ao projecto através de uma implementação contemporânea, vocacionada sobretudo para o estudo, a experimentação e o ensino da programação funcional.</p>
+        <p>Nesse sentido, Hope NG representa uma investigação sobre a continuidade de uma linguagem funcional histórica: que características devem ser preservadas e quais podem ser modificadas para a tornar adequada a um ambiente de desenvolvimento actual. A proposta não é reproduzir uma implementação histórica, mas explorar a evolução da linguagem mantendo reconhecíveis os seus fundamentos.</p>
+    </div>
+
+    <div class="download-section">
+        <h3>Transferências</h3>
+        <div class="download-grid">
+            <a href="https://github.com/J-AugustoManzano/hopeng/releases/latest" class="download-link">
+                <span class="icon">⊞</span>
+                <span>Interpretador Hope NG para Windows</span>
+                <span class="badge badge-available">DISPONÍVEL</span>
+            </a>
+            <a href="https://github.com/J-AugustoManzano/hopeng/releases/latest" class="download-link">
+                <span class="icon">🐧</span>
+                <span>Interpretador Hope NG para Linux</span>
+                <span class="badge badge-available">DISPONÍVEL</span>
+            </a>
+            <a href="manuais/tutorial-bailey/ptpt/tutor_bailey_ptpt.pdf" class="download-link">
+                <span class="icon">📘</span>
+                <span>Tutorial Hope NG</span>
+                <span class="badge badge-available">DISPONÍVEL</span>
+            </a>
+            <a href="manuais/hope-ng/manual_hope_ng_ptpt/manual_hope_ng_ptpt.html" class="download-link">
+                <span class="icon">📗</span>
+                <span>Guia de referência</span>
+                <span class="badge badge-available">DISPONÍVEL</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <p>Hope NG é uma marca/produto em formato Freeware.</p>
+        <p>Registado no INPI sob o número BR 51 2026 012920-6.</p>
+        <p>Autoria de Augusto Manzano.</p>
+        <p>Todos os direitos da comunidade reservados.</p>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  EN                                                        -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="content-en" class="lang-content">
+    <div class="header-title">
+        <h1>Hope NG</h1>
+        <div class="version-tag">v0.18.19-rc.2612.23</div>
+        <h2>Functional Programming</h2>
+    </div>
+    <div class="prose">
+        <h3>Origins</h3>
+        <p>The HOPE language — originally written in capital letters — holds an important place in the history of the declarative functional paradigm. Presented in 1978 by Rod Burstall and Donald Sannella of the University of Edinburgh (Scotland, United Kingdom) and David MacQueen, all of the University of Edinburgh, the language emerged from research into functional languages, type systems, and mathematical ways of representing programs. Its name comes from Hope Park Square, where Edinburgh's Department of Computer Science, responsible for its development, was located.</p>
+        <p>The language's origins lie in the work of Rod Burstall and John Darlington on program transformation, studies that used a simple first-order equational language in which programs were described through definitions and equations. Seeking to extend these ideas, Burstall created the NPL language, which introduced mechanisms for defining data types and pattern matching. Building on this foundation, MacQueen and Burstall, joined by Sannella, incorporated polymorphic types and first-class functions inspired by LCF/ML (Logic for Computable Functions / Meta Language), developed by Robin Milner at the University of Edinburgh during the 1970s. The result was the birth of the HOPE language.</p>
+        <p>From the outset, HOPE was designed to bring programming closer to mathematical notation. Rather than relying on the successive alteration of state, as imperative languages do, it adopted a model based on expression evaluation and function application. Concepts such as algebraic data types, polymorphism, higher-order functions, pattern matching, and recursion gained ground in this environment — features that would later become part of the common repertoire of functional languages.</p>
+
+        <h3>Evolution</h3>
+        <p>The language's technical evolution took place through different implementations. The original version, developed in Edinburgh, used strict evaluation, requiring arguments to be evaluated before functions were applied.</p>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-year">1978</div>
+                <div class="timeline-text">Original HOPE — Rod Burstall, Donald Sannella, and David MacQueen (University of Edinburgh).</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1986</div>
+                <div class="timeline-text">HOPE+ — Thanos Vassilakis, building on the IC-HOPE interpreter created at Imperial College London in a joint project with British Telecom and International Computers Limited (ICL). Introduced explicit control of the evaluation strategy and the <em>where</em> construct.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1990</div>
+                <div class="timeline-text">Hope++ — Imperial College London, Alvey Flagship project. Added a basic module system, real numbers, vectors, pattern matching, and lazy evaluation.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1994</div>
+                <div class="timeline-text">Hope+C — Imperial College London, Alvey Flagship project. Introduced continuation-based input/output, coroutines, and other concurrency features, targeting Sun-3 workstations.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1996</div>
+                <div class="timeline-text">Massey Hope+C — Massey University, New Zealand. Continued the Hope+C branch.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1999</div>
+                <div class="timeline-text">Concurrent Massey Hope+C — Massey University, New Zealand. Extended the concurrency mechanisms.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2000</div>
+                <div class="timeline-text">C implementation with lazy evaluation by default — Ross Paterson, City University of London, for Linux. Became the reference for the study and preservation of HOPE.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2007</div>
+                <div class="timeline-text">Hopeless — Alexander Shabarshin. Extension of Paterson's interpreter, adding features such as database access and use as a scripting language.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2012</div>
+                <div class="timeline-text">Hope for Windows — Marco Alfaro. Port of Paterson's implementation to the Windows operating system.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2020–2027</div>
+                <div class="timeline-text">Hope NG — Augusto Manzano, IFSP. Written in Rust, based on the foundations of Hope+ and influenced by the work of Paterson and Alfaro.</div>
+            </div>
+        </div>
+
+        <h3>Influence</h3>
+        <p>Although HOPE never achieved wide adoption outside academia, many of the concepts it explored directly influenced later languages, especially Miranda and, later, Haskell. Some of these ideas also appeared in the evolution of the ML family, represented by languages such as SML and OCaml. Today, several of these foundations remain present in modern languages such as Haskell, Scala, Rust, Elixir, and Swift.</p>
+
+        <h3>Hope NG</h3>
+        <p>After a period without new implementations, study and experimentation with the Hope language resumed in the twenty-first century. In this context, the Hope NG (Hope Next Generation) project emerged, developed from 2020 by professor Augusto Manzano of the Federal Institute of São Paulo (IFSP) and completed in 2027. Written in Rust, Hope NG is based on the foundations of Hope+ and influenced by the work of Paterson and Alfaro. The project preserves the language's core characteristics, such as its functional orientation and data typing, while incorporating features aimed at contemporary use: internationalisation support, an integrated environment for editing and running scripts, explicit input/output mechanisms such as input and output, colour options for colour-blind users, an interface in eight languages, and a full-screen function editor.</p>
+        <p>Hope NG does not aim to replace the language's historical implementations, but to carry the project forward through a contemporary implementation, geared mainly toward the study, experimentation, and teaching of functional programming.</p>
+        <p>In this sense, Hope NG represents an inquiry into the continuity of a historical functional language: which characteristics should be preserved and which can be changed to make it suitable for a current development environment. The proposal is not merely to reproduce a historical implementation, but to explore the language's evolution while keeping its foundations recognisable.</p>
+    </div>
+
+    <div class="download-section">
+        <h3>Downloads</h3>
+        <div class="download-grid">
+            <a href="https://github.com/J-AugustoManzano/hopeng/releases/latest" class="download-link">
+                <span class="icon">⊞</span>
+                <span>Hope NG Interpreter for Windows</span>
+                <span class="badge badge-available">AVAILABLE</span>
+            </a>
+            <a href="https://github.com/J-AugustoManzano/hopeng/releases/latest" class="download-link">
+                <span class="icon">🐧</span>
+                <span>Hope NG Interpreter for Linux</span>
+                <span class="badge badge-available">AVAILABLE</span>
+            </a>
+            <a href="manuais/tutorial-bailey/en/tutor_bailey_en.pdf" class="download-link">
+                <span class="icon">📘</span>
+                <span>Hope NG Tutorial</span>
+                <span class="badge badge-available">AVAILABLE</span>
+            </a>
+            <a href="manuais/hope-ng/manual_hope_ng_en/manual_hope_ng_en.html" class="download-link">
+                <span class="icon">📗</span>
+                <span>Reference Guide</span>
+                <span class="badge badge-available">AVAILABLE</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <p>Hope NG is a Freeware brand/product.</p>
+        <p>Registered with INPI under number BR 51 2026 012920-6.</p>
+        <p>Authored by Augusto Manzano.</p>
+        <p>All community rights reserved.</p>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  ES                                                        -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="content-es" class="lang-content">
+    <div class="header-title">
+        <h1>Hope NG</h1>
+        <div class="version-tag">v0.18.19-rc.2612.23</div>
+        <h2>Programación Funcional</h2>
+    </div>
+    <div class="prose">
+        <h3>Origen</h3>
+        <p>El lenguaje HOPE — escrito originalmente en mayúsculas — ocupa un lugar importante en la historia del paradigma declarativo funcional. Presentado en 1978 por Rod Burstall y Donald Sannella, de la Universidad de Edimburgo (Escocia, Reino Unido), y por David MacQueen, todos de la Universidad de Edimburgo, el lenguaje surgió de investigaciones sobre lenguajes funcionales, sistemas de tipos y formas matemáticas de representar programas. Su nombre proviene de Hope Park Square, lugar donde se encontraba el Departamento de Ciencias de la Computación de Edimburgo, responsable de su desarrollo.</p>
+        <p>Los orígenes del lenguaje se remontan a los trabajos de Rod Burstall y John Darlington sobre transformación de programas, estudios que utilizaban un sencillo lenguaje ecuacional de primer orden, en el que los programas se describían mediante definiciones y ecuaciones. Buscando ampliar esas ideas, Burstall creó el lenguaje NPL, que introdujo mecanismos para la definición de tipos de datos y la coincidencia de patrones. Sobre esa base, MacQueen y Burstall, junto con Sannella, incorporaron tipos polimórficos y funciones de primera clase inspiradas en LCF/ML (Logic for Computable Functions / Meta Language), desarrollada por Robin Milner en la Universidad de Edimburgo durante la década de 1970. El resultado fue el nacimiento del lenguaje HOPE.</p>
+        <p>Desde el principio, HOPE fue concebido para aproximar la programación a la notación matemática. En lugar de depender de la modificación sucesiva de estados, como ocurre en los lenguajes imperativos, adoptó un modelo basado en la evaluación de expresiones y la aplicación de funciones. En ese entorno ganaron espacio conceptos como los tipos de datos algebraicos, el polimorfismo, las funciones de orden superior, la coincidencia de patrones y la recursión, características que más tarde pasarían a formar parte del repertorio común de los lenguajes funcionales.</p>
+
+        <h3>Evolución</h3>
+        <p>La evolución técnica del lenguaje se produjo a través de distintas implementaciones. La versión original, desarrollada en Edimburgo, utilizaba evaluación estricta (strict evaluation), que exigía que los argumentos fueran evaluados antes de la aplicación de las funciones.</p>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-year">1978</div>
+                <div class="timeline-text">HOPE original — Rod Burstall, Donald Sannella y David MacQueen (Universidad de Edimburgo).</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1986</div>
+                <div class="timeline-text">HOPE+ — Thanos Vassilakis, a partir del intérprete IC-HOPE, creado en el Imperial College de Londres en un proyecto conjunto con British Telecom e International Computers Limited (ICL). Introdujo control explícito de la estrategia de evaluación y la construcción <em>where</em>.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1990</div>
+                <div class="timeline-text">Hope++ — Imperial College de Londres, proyecto Alvey Flagship. Añadió un sistema básico de módulos, números reales, vectores, coincidencia de patrones y evaluación perezosa.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1994</div>
+                <div class="timeline-text">Hope+C — Imperial College de Londres, proyecto Alvey Flagship. Introdujo entrada y salida basada en continuations, corrutinas y otros recursos de programación concurrente, orientada a estaciones Sun-3.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1996</div>
+                <div class="timeline-text">Massey Hope+C — Massey University, Nueva Zelanda. Dio continuidad a la rama Hope+C.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1999</div>
+                <div class="timeline-text">Concurrent Massey Hope+C — Massey University, Nueva Zelanda. Amplió los mecanismos de concurrencia.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2000</div>
+                <div class="timeline-text">Implementación en C con evaluación perezosa por defecto — Ross Paterson, City University de Londres, para sistemas Linux. Se convirtió en la referencia para el estudio y la preservación de HOPE.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2007</div>
+                <div class="timeline-text">Hopeless — Alexander Shabarshin. Extensión del intérprete de Paterson, con funciones como acceso a bases de datos y uso como lenguaje de scripting.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2012</div>
+                <div class="timeline-text">Hope for Windows — Marco Alfaro. Adaptación de la implementación de Paterson al sistema operativo Windows.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2020–2027</div>
+                <div class="timeline-text">Hope NG — Augusto Manzano, IFSP. Escrita en Rust, basada en los fundamentos de Hope+ e influenciada por los trabajos de Paterson y Alfaro.</div>
+            </div>
+        </div>
+
+        <h3>Influencia</h3>
+        <p>Aunque HOPE nunca alcanzó una adopción amplia fuera del ámbito académico, muchos de los conceptos que exploró influyeron directamente en lenguajes posteriores, especialmente Miranda y, más tarde, Haskell. Parte de esas ideas también aparecieron en la evolución de la familia ML, representada por lenguajes como SML y OCaml. Hoy, varios de esos fundamentos siguen presentes en lenguajes modernos como Haskell, Scala, Rust, Elixir y Swift.</p>
+
+        <h3>Hope NG</h3>
+        <p>Tras un período sin nuevas implementaciones, el estudio y la experimentación con el lenguaje Hope se retomaron en el siglo XXI. En ese contexto surgió el proyecto Hope NG (Hope Next Generation), desarrollado desde 2020 por el profesor Augusto Manzano, del Instituto Federal de São Paulo (IFSP), y concluido en 2027. Escrita en Rust, Hope NG se basa en los fundamentos de Hope+ y está influenciada por los trabajos de Paterson y Alfaro. El proyecto preserva las características centrales del lenguaje, como su orientación funcional y su tipado de datos, al tiempo que incorpora recursos orientados al uso contemporáneo: soporte de internacionalización, entorno integrado para la edición y ejecución de scripts, mecanismos explícitos de entrada y salida como input y output, opciones de color para personas con daltonismo, interfaz en ocho idiomas y editor de funciones a pantalla completa.</p>
+        <p>La propuesta de Hope NG no es sustituir las implementaciones históricas del lenguaje, sino dar continuidad al proyecto mediante una implementación contemporánea, orientada principalmente al estudio, la experimentación y la enseñanza de la programación funcional.</p>
+        <p>En ese sentido, Hope NG representa una investigación sobre la continuidad de un lenguaje funcional histórico: qué características deben preservarse y cuáles pueden modificarse para adecuarlo a un entorno de desarrollo actual. La propuesta no es simplemente reproducir una implementación histórica, sino explorar la evolución del lenguaje manteniendo reconocibles sus fundamentos.</p>
+    </div>
+
+    <div class="download-section">
+        <h3>Descargas</h3>
+        <div class="download-grid">
+            <a href="https://github.com/J-AugustoManzano/hopeng/releases/latest" class="download-link">
+                <span class="icon">⊞</span>
+                <span>Intérprete Hope NG para Windows</span>
+                <span class="badge badge-available">DISPONIBLE</span>
+            </a>
+            <a href="https://github.com/J-AugustoManzano/hopeng/releases/latest" class="download-link">
+                <span class="icon">🐧</span>
+                <span>Intérprete Hope NG para Linux</span>
+                <span class="badge badge-available">DISPONIBLE</span>
+            </a>
+            <a href="manuais/tutorial-bailey/es/tutor_bailey_es.pdf" class="download-link">
+                <span class="icon">📘</span>
+                <span>Tutorial Hope NG</span>
+                <span class="badge badge-available">DISPONIBLE</span>
+            </a>
+            <a href="manuais/hope-ng/manual_hope_ng_es/manual_hope_ng_es.html" class="download-link">
+                <span class="icon">📗</span>
+                <span>Guía de referencia</span>
+                <span class="badge badge-available">DISPONIBLE</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <p>Hope NG es una marca/producto en formato Freeware.</p>
+        <p>Registrado ante el INPI bajo el número BR 51 2026 012920-6.</p>
+        <p>Autoría de Augusto Manzano.</p>
+        <p>Todos los derechos de la comunidad reservados.</p>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  FR                                                        -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="content-fr" class="lang-content">
+    <div class="header-title">
+        <h1>Hope NG</h1>
+        <div class="version-tag">v0.18.19-rc.2612.23</div>
+        <h2>Programmation Fonctionnelle</h2>
+    </div>
+    <div class="prose">
+        <h3>Origines</h3>
+        <p>Le langage HOPE — écrit à l'origine en majuscules — occupe une place importante dans l'histoire du paradigme déclaratif fonctionnel. Présenté en 1978 par Rod Burstall et Donald Sannella, de l'Université d'Édimbourg (Écosse, Royaume-Uni), et par David MacQueen, tous de l'Université d'Édimbourg, le langage est né de recherches sur les langages fonctionnels, les systèmes de types et les formes mathématiques de représentation des programmes. Son nom vient de Hope Park Square, lieu où se trouvait le département d'informatique d'Édimbourg, responsable de son développement.</p>
+        <p>Les origines du langage remontent aux travaux de Rod Burstall et John Darlington sur la transformation de programmes, des études utilisant un simple langage équationnel du premier ordre, dans lequel les programmes étaient décrits par des définitions et des équations. Cherchant à approfondir ces idées, Burstall créa le langage NPL, qui introduisit des mécanismes de définition de types de données et de filtrage par motif. Sur cette base, MacQueen et Burstall, rejoints par Sannella, incorporèrent des types polymorphes et des fonctions de première classe inspirées de LCF/ML (Logic for Computable Functions / Meta Language), développé par Robin Milner à l'Université d'Édimbourg durant les années 1970. Le résultat fut la naissance du langage HOPE.</p>
+        <p>Dès l'origine, HOPE a été conçu pour rapprocher la programmation de la notation mathématique. Plutôt que de s'appuyer sur la modification successive d'états, comme le font les langages impératifs, il adopta un modèle fondé sur l'évaluation d'expressions et l'application de fonctions. Dans cet environnement, des concepts tels que les types de données algébriques, le polymorphisme, les fonctions d'ordre supérieur, le filtrage par motif et la récursion prirent une place importante — des caractéristiques qui deviendraient plus tard courantes dans les langages fonctionnels.</p>
+
+        <h3>Évolution</h3>
+        <p>L'évolution technique du langage s'est faite à travers différentes implémentations. La version originale, développée à Édimbourg, utilisait l'évaluation stricte (strict evaluation), exigeant que les arguments soient évalués avant l'application des fonctions.</p>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-year">1978</div>
+                <div class="timeline-text">HOPE original — Rod Burstall, Donald Sannella et David MacQueen (Université d'Édimbourg).</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1986</div>
+                <div class="timeline-text">HOPE+ — Thanos Vassilakis, à partir de l'interpréteur IC-HOPE, créé à l'Imperial College de Londres dans le cadre d'un projet conjoint avec British Telecom et International Computers Limited (ICL). Introduction du contrôle explicite de la stratégie d'évaluation et de la construction <em>where</em>.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1990</div>
+                <div class="timeline-text">Hope++ — Imperial College de Londres, projet Alvey Flagship. Ajout d'un système de modules de base, de nombres réels, de vecteurs, du filtrage par motif et de l'évaluation paresseuse.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1994</div>
+                <div class="timeline-text">Hope+C — Imperial College de Londres, projet Alvey Flagship. Introduction d'entrées-sorties fondées sur les continuations, de coroutines et d'autres mécanismes de programmation concurrente, destinée aux stations Sun-3.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1996</div>
+                <div class="timeline-text">Massey Hope+C — Massey University, Nouvelle-Zélande. Poursuite de la branche Hope+C.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1999</div>
+                <div class="timeline-text">Concurrent Massey Hope+C — Massey University, Nouvelle-Zélande. Extension des mécanismes de concurrence.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2000</div>
+                <div class="timeline-text">Implémentation en C avec évaluation paresseuse par défaut — Ross Paterson, City University de Londres, pour les systèmes Linux. Devenue la référence pour l'étude et la préservation de HOPE.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2007</div>
+                <div class="timeline-text">Hopeless — Alexander Shabarshin. Extension de l'interpréteur de Paterson, ajoutant l'accès aux bases de données et l'usage comme langage de script.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2012</div>
+                <div class="timeline-text">Hope for Windows — Marco Alfaro. Portage de l'implémentation de Paterson vers le système d'exploitation Windows.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2020–2027</div>
+                <div class="timeline-text">Hope NG — Augusto Manzano, IFSP. Écrite en Rust, fondée sur les bases de Hope+ et influencée par les travaux de Paterson et d'Alfaro.</div>
+            </div>
+        </div>
+
+        <h3>Influence</h3>
+        <p>Bien que HOPE n'ait jamais connu une adoption large hors du milieu académique, nombre des concepts qu'il a explorés ont directement influencé des langages ultérieurs, notamment Miranda puis, plus tard, Haskell. Certaines de ces idées sont également apparues dans l'évolution de la famille ML, représentée par des langages comme SML et OCaml. Aujourd'hui, plusieurs de ces fondements restent présents dans des langages modernes comme Haskell, Scala, Rust, Elixir et Swift.</p>
+
+        <h3>Hope NG</h3>
+        <p>Après une période sans nouvelles implémentations, l'étude et l'expérimentation autour du langage Hope ont repris au XXIe siècle. C'est dans ce contexte qu'est né le projet Hope NG (Hope Next Generation), développé à partir de 2020 par le professeur Augusto Manzano, de l'Institut Fédéral de São Paulo (IFSP), et achevé en 2027. Écrite en Rust, Hope NG s'appuie sur les fondements de Hope+ et s'inspire des travaux de Paterson et d'Alfaro. Le projet préserve les caractéristiques centrales du langage, telles que son orientation fonctionnelle et son typage des données, tout en intégrant des fonctionnalités adaptées à un usage contemporain : prise en charge de l'internationalisation, environnement intégré pour l'édition et l'exécution de scripts, mécanismes explicites d'entrée et de sortie tels que input et output, options de couleur pour les personnes daltoniennes, interface en huit langues et éditeur de fonctions en plein écran.</p>
+        <p>Hope NG ne vise pas à remplacer les implémentations historiques du langage, mais à poursuivre le projet à travers une implémentation contemporaine, destinée avant tout à l'étude, à l'expérimentation et à l'enseignement de la programmation fonctionnelle.</p>
+        <p>En ce sens, Hope NG constitue une réflexion sur la continuité d'un langage fonctionnel historique : quelles caractéristiques doivent être préservées et lesquelles peuvent être modifiées pour l'adapter à un environnement de développement actuel. Il ne s'agit pas simplement de reproduire une implémentation historique, mais d'explorer l'évolution du langage tout en gardant ses fondements reconnaissables.</p>
+    </div>
+
+    <div class="download-section">
+        <h3>Téléchargements</h3>
+        <div class="download-grid">
+            <a href="https://github.com/J-AugustoManzano/hopeng/releases/latest" class="download-link">
+                <span class="icon">⊞</span>
+                <span>Interpréteur Hope NG pour Windows</span>
+                <span class="badge badge-available">DISPONIBLE</span>
+            </a>
+            <a href="https://github.com/J-AugustoManzano/hopeng/releases/latest" class="download-link">
+                <span class="icon">🐧</span>
+                <span>Interpréteur Hope NG pour Linux</span>
+                <span class="badge badge-available">DISPONIBLE</span>
+            </a>
+            <a href="manuais/tutorial-bailey/fr/tutor_bailey_fr.pdf" class="download-link">
+                <span class="icon">📘</span>
+                <span>Tutoriel Hope NG</span>
+                <span class="badge badge-available">DISPONIBLE</span>
+            </a>
+            <a href="manuais/hope-ng/manual_hope_ng_fr/manual_hope_ng_fr.html" class="download-link">
+                <span class="icon">📗</span>
+                <span>Guide de référence</span>
+                <span class="badge badge-available">DISPONIBLE</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <p>Hope NG est une marque/produit en format Freeware.</p>
+        <p>Enregistré auprès de l'INPI sous le numéro BR 51 2026 012920-6.</p>
+        <p>Œuvre d'Augusto Manzano.</p>
+        <p>Tous droits de la communauté réservés.</p>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  DE                                                        -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="content-de" class="lang-content">
+    <div class="header-title">
+        <h1>Hope NG</h1>
+        <div class="version-tag">v0.18.19-rc.2612.23</div>
+        <h2>Funktionale Programmierung</h2>
+    </div>
+    <div class="prose">
+        <h3>Ursprung</h3>
+        <p>Die Sprache HOPE — ursprünglich in Großbuchstaben geschrieben — nimmt einen wichtigen Platz in der Geschichte des deklarativ-funktionalen Paradigmas ein. Vorgestellt 1978 von Rod Burstall und Donald Sannella von der Universität Edinburgh (Schottland, Vereinigtes Königreich) sowie David MacQueen, alle von der Universität Edinburgh, entstand die Sprache aus Forschungen zu funktionalen Sprachen, Typsystemen und mathematischen Formen der Programmdarstellung. Der Name geht auf Hope Park Square zurück, wo sich die für ihre Entwicklung zuständige Abteilung für Informatik der Universität Edinburgh befand.</p>
+        <p>Die Ursprünge der Sprache liegen in den Arbeiten von Rod Burstall und John Darlington zur Programmtransformation — Studien, die eine einfache equationale Sprache erster Ordnung verwendeten, in der Programme durch Definitionen und Gleichungen beschrieben wurden. Um diese Ideen zu erweitern, schuf Burstall die Sprache NPL, die Mechanismen zur Definition von Datentypen und zum Musterabgleich einführte. Darauf aufbauend integrierten MacQueen und Burstall, zusammen mit Sannella, polymorphe Typen und Funktionen erster Klasse, inspiriert von LCF/ML (Logic for Computable Functions / Meta Language), das Robin Milner in den 1970er-Jahren an der Universität Edinburgh entwickelt hatte. Das Ergebnis war die Entstehung der Sprache HOPE.</p>
+        <p>Von Anfang an war HOPE darauf ausgelegt, Programmierung und mathematische Notation einander anzunähern. Statt sich, wie in imperativen Sprachen üblich, auf die sukzessive Veränderung von Zuständen zu stützen, übernahm sie ein Modell, das auf der Auswertung von Ausdrücken und der Anwendung von Funktionen beruht. In diesem Umfeld gewannen Konzepte wie algebraische Datentypen, Polymorphismus, Funktionen höherer Ordnung, Musterabgleich und Rekursion an Bedeutung — Merkmale, die später zum gemeinsamen Repertoire funktionaler Sprachen gehören sollten.</p>
+
+        <h3>Entwicklung</h3>
+        <p>Die technische Entwicklung der Sprache vollzog sich über verschiedene Implementierungen. Die ursprüngliche, in Edinburgh entwickelte Version verwendete strikte Auswertung (strict evaluation), bei der Argumente vor der Anwendung von Funktionen ausgewertet werden mussten.</p>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-year">1978</div>
+                <div class="timeline-text">Original-HOPE — Rod Burstall, Donald Sannella und David MacQueen (Universität Edinburgh).</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1986</div>
+                <div class="timeline-text">HOPE+ — Thanos Vassilakis, aufbauend auf dem IC-HOPE-Interpreter, der am Imperial College London im Rahmen eines gemeinsamen Projekts mit British Telecom und International Computers Limited (ICL) entstand. Einführung expliziter Steuerung der Auswertungsstrategie und des <em>where</em>-Konstrukts.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1990</div>
+                <div class="timeline-text">Hope++ — Imperial College London, Alvey-Flagship-Projekt. Ergänzung um ein einfaches Modulsystem, reelle Zahlen, Vektoren, Musterabgleich und verzögerte Auswertung.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1994</div>
+                <div class="timeline-text">Hope+C — Imperial College London, Alvey-Flagship-Projekt. Einführung von Continuation-basierter Ein-/Ausgabe, Koroutinen und weiteren Mechanismen für nebenläufige Programmierung, ausgelegt auf Sun-3-Workstations.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1996</div>
+                <div class="timeline-text">Massey Hope+C — Massey University, Neuseeland. Fortführung des Hope+C-Zweigs.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1999</div>
+                <div class="timeline-text">Concurrent Massey Hope+C — Massey University, Neuseeland. Erweiterung der Nebenläufigkeitsmechanismen.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2000</div>
+                <div class="timeline-text">C-Implementierung mit standardmäßig verzögerter Auswertung — Ross Paterson, City University London, für Linux-Systeme. Wurde zur Referenz für das Studium und die Bewahrung von HOPE.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2007</div>
+                <div class="timeline-text">Hopeless — Alexander Shabarshin. Erweiterung von Patersons Interpreter, unter anderem mit Datenbankzugriff und Verwendung als Skriptsprache.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2012</div>
+                <div class="timeline-text">Hope for Windows — Marco Alfaro. Portierung von Patersons Implementierung auf das Betriebssystem Windows.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2020–2027</div>
+                <div class="timeline-text">Hope NG — Augusto Manzano, IFSP. In Rust geschrieben, basierend auf den Grundlagen von Hope+ und beeinflusst von den Arbeiten Patersons und Alfaros.</div>
+            </div>
+        </div>
+
+        <h3>Einfluss</h3>
+        <p>Obwohl HOPE außerhalb der Wissenschaft nie breite Akzeptanz fand, beeinflussten viele der von ihr erforschten Konzepte spätere Sprachen direkt, insbesondere Miranda und später Haskell. Ein Teil dieser Ideen tauchte auch in der Entwicklung der ML-Familie auf, vertreten durch Sprachen wie SML und OCaml. Heute finden sich mehrere dieser Grundlagen weiterhin in modernen Sprachen wie Haskell, Scala, Rust, Elixir und Swift.</p>
+
+        <h3>Hope NG</h3>
+        <p>Nach einer Phase ohne neue Implementierungen wurden Studium und Experimente mit der Sprache Hope im 21. Jahrhundert wieder aufgenommen. In diesem Zusammenhang entstand das Projekt Hope NG (Hope Next Generation), das ab 2020 von Professor Augusto Manzano am Bundesinstitut von São Paulo (IFSP) entwickelt und 2027 abgeschlossen wurde. Hope NG ist in Rust geschrieben, basiert auf den Grundlagen von Hope+ und ist von den Arbeiten Patersons und Alfaros beeinflusst. Das Projekt bewahrt die zentralen Eigenschaften der Sprache, wie ihre funktionale Ausrichtung und Datentypisierung, und integriert zugleich Funktionen für den zeitgemäßen Einsatz: Unterstützung für Internationalisierung, eine integrierte Umgebung zur Bearbeitung und Ausführung von Skripten, explizite Ein-/Ausgabemechanismen wie input und output, Farboptionen für farbenblinde Nutzer, eine Oberfläche in acht Sprachen sowie ein Funktionseditor im Vollbildmodus.</p>
+        <p>Hope NG will die historischen Implementierungen der Sprache nicht ersetzen, sondern das Projekt durch eine zeitgemäße Implementierung fortführen, die vor allem dem Studium, dem Experimentieren und der Vermittlung funktionaler Programmierung dient.</p>
+        <p>In diesem Sinne stellt Hope NG eine Untersuchung zur Kontinuität einer historischen funktionalen Sprache dar: welche Eigenschaften bewahrt und welche verändert werden sollten, um sie an eine heutige Entwicklungsumgebung anzupassen. Der Anspruch besteht nicht darin, eine historische Implementierung bloß zu reproduzieren, sondern die Weiterentwicklung der Sprache zu erkunden, ohne ihre Grundlagen unkenntlich zu machen.</p>
+    </div>
+
+    <div class="download-section">
+        <h3>Downloads</h3>
+        <div class="download-grid">
+            <a href="https://github.com/J-AugustoManzano/hopeng/releases/latest" class="download-link">
+                <span class="icon">⊞</span>
+                <span>Hope NG-Interpreter für Windows</span>
+                <span class="badge badge-available">VERFÜGBAR</span>
+            </a>
+            <a href="https://github.com/J-AugustoManzano/hopeng/releases/latest" class="download-link">
+                <span class="icon">🐧</span>
+                <span>Hope NG-Interpreter für Linux</span>
+                <span class="badge badge-available">VERFÜGBAR</span>
+            </a>
+            <a href="manuais/tutorial-bailey/de/tutor_bailey_de.pdf" class="download-link">
+                <span class="icon">📘</span>
+                <span>Hope NG-Tutorial</span>
+                <span class="badge badge-available">VERFÜGBAR</span>
+            </a>
+            <a href="manuais/hope-ng/manual_hope_ng_de/manual_hope_ng_de.html" class="download-link">
+                <span class="icon">📗</span>
+                <span>Referenzhandbuch</span>
+                <span class="badge badge-available">VERFÜGBAR</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <p>Hope NG ist eine Marke/Produkt im Freeware-Format.</p>
+        <p>Registriert beim INPI unter der Nr. BR 51 2026 012920-6.</p>
+        <p>Urheberschaft: Augusto Manzano.</p>
+        <p>Alle Rechte der Gemeinschaft vorbehalten.</p>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  IT                                                        -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="content-it" class="lang-content">
+    <div class="header-title">
+        <h1>Hope NG</h1>
+        <div class="version-tag">v0.18.19-rc.2612.23</div>
+        <h2>Programmazione Funzionale</h2>
+    </div>
+    <div class="prose">
+        <h3>Origini</h3>
+        <p>Il linguaggio HOPE — scritto originariamente in maiuscolo — occupa un posto importante nella storia del paradigma dichiarativo funzionale. Presentato nel 1978 da Rod Burstall e Donald Sannella dell'Università di Edimburgo (Scozia, Regno Unito) e da David MacQueen, tutti dell'Università di Edimburgo, il linguaggio nacque da ricerche sui linguaggi funzionali, i sistemi di tipi e le forme matematiche di rappresentazione dei programmi. Il nome deriva da Hope Park Square, luogo in cui si trovava il Dipartimento di Informatica di Edimburgo, responsabile del suo sviluppo.</p>
+        <p>Le origini del linguaggio risalgono ai lavori di Rod Burstall e John Darlington sulla trasformazione dei programmi, studi che utilizzavano un semplice linguaggio equazionale del primo ordine, nel quale i programmi erano descritti mediante definizioni ed equazioni. Cercando di ampliare queste idee, Burstall creò il linguaggio NPL, che introdusse meccanismi per la definizione di tipi di dati e per la corrispondenza di pattern. Su questa base, MacQueen e Burstall, insieme a Sannella, incorporarono tipi polimorfici e funzioni di prima classe ispirate a LCF/ML (Logic for Computable Functions / Meta Language), sviluppato da Robin Milner all'Università di Edimburgo durante gli anni '70. Il risultato fu la nascita del linguaggio HOPE.</p>
+        <p>Sin dall'inizio, HOPE fu pensato per avvicinare la programmazione alla notazione matematica. Anziché basarsi sulla modifica successiva degli stati, come avviene nei linguaggi imperativi, adottò un modello fondato sulla valutazione di espressioni e sull'applicazione di funzioni. In questo contesto guadagnarono spazio concetti come i tipi di dati algebrici, il polimorfismo, le funzioni di ordine superiore, la corrispondenza di pattern e la ricorsione — caratteristiche che in seguito sarebbero diventate parte del repertorio comune dei linguaggi funzionali.</p>
+
+        <h3>Evoluzione</h3>
+        <p>L'evoluzione tecnica del linguaggio avvenne attraverso diverse implementazioni. La versione originale, sviluppata a Edimburgo, utilizzava la valutazione stretta (strict evaluation), che richiedeva la valutazione degli argomenti prima dell'applicazione delle funzioni.</p>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-year">1978</div>
+                <div class="timeline-text">HOPE originale — Rod Burstall, Donald Sannella e David MacQueen (Università di Edimburgo).</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1986</div>
+                <div class="timeline-text">HOPE+ — Thanos Vassilakis, a partire dall'interprete IC-HOPE, creato all'Imperial College di Londra nell'ambito di un progetto congiunto con British Telecom e International Computers Limited (ICL). Introdusse il controllo esplicito della strategia di valutazione e il costrutto <em>where</em>.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1990</div>
+                <div class="timeline-text">Hope++ — Imperial College di Londra, progetto Alvey Flagship. Aggiunse un sistema di moduli di base, numeri reali, vettori, corrispondenza di pattern e valutazione pigra.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1994</div>
+                <div class="timeline-text">Hope+C — Imperial College di Londra, progetto Alvey Flagship. Introdusse input/output basati su continuations, coroutine e altri meccanismi per la programmazione concorrente, destinata a workstation Sun-3.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1996</div>
+                <div class="timeline-text">Massey Hope+C — Massey University, Nuova Zelanda. Proseguì il ramo Hope+C.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1999</div>
+                <div class="timeline-text">Concurrent Massey Hope+C — Massey University, Nuova Zelanda. Ampliò i meccanismi di concorrenza.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2000</div>
+                <div class="timeline-text">Implementazione in C con valutazione pigra per impostazione predefinita — Ross Paterson, City University di Londra, per sistemi Linux. Divenne il riferimento per lo studio e la conservazione di HOPE.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2007</div>
+                <div class="timeline-text">Hopeless — Alexander Shabarshin. Estensione dell'interprete di Paterson, con funzioni come accesso a database e uso come linguaggio di scripting.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2012</div>
+                <div class="timeline-text">Hope for Windows — Marco Alfaro. Adattamento dell'implementazione di Paterson al sistema operativo Windows.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2020–2027</div>
+                <div class="timeline-text">Hope NG — Augusto Manzano, IFSP. Scritta in Rust, basata sui fondamenti di Hope+ e influenzata dai lavori di Paterson e Alfaro.</div>
+            </div>
+        </div>
+
+        <h3>Influenza</h3>
+        <p>Sebbene HOPE non abbia mai raggiunto un'ampia adozione al di fuori dell'ambito accademico, molti dei concetti da esso esplorati influenzarono direttamente linguaggi successivi, in particolare Miranda e, più tardi, Haskell. Parte di queste idee comparve anche nell'evoluzione della famiglia ML, rappresentata da linguaggi come SML e OCaml. Oggi, diversi di questi fondamenti sono ancora presenti in linguaggi moderni come Haskell, Scala, Rust, Elixir e Swift.</p>
+
+        <h3>Hope NG</h3>
+        <p>Dopo un periodo senza nuove implementazioni, lo studio e la sperimentazione con il linguaggio Hope sono ripresi nel XXI secolo. In questo contesto è nato il progetto Hope NG (Hope Next Generation), sviluppato a partire dal 2020 dal professor Augusto Manzano dell'Istituto Federale di San Paolo (IFSP) e concluso nel 2027. Scritta in Rust, Hope NG si basa sui fondamenti di Hope+ ed è influenzata dai lavori di Paterson e Alfaro. Il progetto preserva le caratteristiche centrali del linguaggio, come l'orientamento funzionale e la tipizzazione dei dati, incorporando al tempo stesso funzionalità orientate all'uso contemporaneo: supporto all'internazionalizzazione, ambiente integrato per la modifica e l'esecuzione di script, meccanismi espliciti di input/output come input e output, opzioni di colore per persone con daltonismo, interfaccia in otto lingue ed editor di funzioni a schermo intero.</p>
+        <p>La proposta di Hope NG non è sostituire le implementazioni storiche del linguaggio, ma dare continuità al progetto attraverso un'implementazione contemporanea, rivolta principalmente allo studio, alla sperimentazione e all'insegnamento della programmazione funzionale.</p>
+        <p>In questo senso, Hope NG rappresenta un'indagine sulla continuità di un linguaggio funzionale storico: quali caratteristiche debbano essere preservate e quali possano essere modificate per renderlo adeguato a un ambiente di sviluppo attuale. La proposta non è semplicemente riprodurre un'implementazione storica, ma esplorare l'evoluzione del linguaggio mantenendone riconoscibili i fondamenti.</p>
+    </div>
+
+    <div class="download-section">
+        <h3>Download</h3>
+        <div class="download-grid">
+            <a href="https://github.com/J-AugustoManzano/hopeng/releases/latest" class="download-link">
+                <span class="icon">⊞</span>
+                <span>Interprete Hope NG per Windows</span>
+                <span class="badge badge-available">DISPONIBILE</span>
+            </a>
+            <a href="https://github.com/J-AugustoManzano/hopeng/releases/latest" class="download-link">
+                <span class="icon">🐧</span>
+                <span>Interprete Hope NG per Linux</span>
+                <span class="badge badge-available">DISPONIBILE</span>
+            </a>
+            <a href="manuais/tutorial-bailey/it/tutor_bailey_it.pdf" class="download-link">
+                <span class="icon">📘</span>
+                <span>Tutorial Hope NG</span>
+                <span class="badge badge-available">DISPONIBILE</span>
+            </a>
+            <a href="manuais/hope-ng/manual_hope_ng_it/manual_hope_ng_it.html" class="download-link">
+                <span class="icon">📗</span>
+                <span>Guida di riferimento</span>
+                <span class="badge badge-available">DISPONIBILE</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <p>Hope NG è un marchio/prodotto in formato Freeware.</p>
+        <p>Registrato presso l'INPI con il numero BR 51 2026 012920-6.</p>
+        <p>Autore: Augusto Manzano.</p>
+        <p>Tutti i diritti della comunità riservati.</p>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  RU                                                        -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="content-ru" class="lang-content">
+    <div class="header-title">
+        <h1>Hope NG</h1>
+        <div class="version-tag">v0.18.19-rc.2612.23</div>
+        <h2>Функциональное Программирование</h2>
+    </div>
+    <div class="prose">
+        <h3>Происхождение</h3>
+        <p>Язык HOPE — первоначально записываемый заглавными буквами — занимает важное место в истории декларативно-функциональной парадигмы. Представленный в 1978 году Родом Бёрстоллом и Дональдом Санеллой из Эдинбургского университета (Шотландия, Великобритания) и Дэвидом МакКуином, все из Эдинбургского университета, язык возник из исследований в области функциональных языков, систем типов и математических способов представления программ. Название происходит от Hope Park Square — места, где располагался факультет информатики Эдинбургского университета, ответственный за его разработку.</p>
+        <p>Истоки языка лежат в работах Бёрстолла и Джона Дарлингтона по трансформации программ — исследованиях, использовавших простой уравнительный язык первого порядка, в котором программы описывались определениями и уравнениями. Стремясь развить эти идеи, Бёрстолл создал язык NPL, который ввёл механизмы определения типов данных и сопоставления с образцом. На этой основе МакКуин и Бёрстолл вместе с Санеллой включили полиморфные типы и функции первого класса, вдохновлённые LCF/ML (Logic for Computable Functions / Meta Language), разработанным Робином Милнером в Эдинбургском университете в 1970-х годах. Результатом стало рождение языка HOPE.</p>
+        <p>С самого начала HOPE была задумана для сближения программирования с математической нотацией. Вместо того чтобы опираться на последовательное изменение состояний, как это происходит в императивных языках, она приняла модель, основанную на вычислении выражений и применении функций. В этой среде вышли на первый план такие понятия, как алгебраические типы данных, полиморфизм, функции высшего порядка, сопоставление с образцом и рекурсия — возможности, ставшие впоследствии неотъемлемой частью функциональных языков.</p>
+
+        <h3>Эволюция</h3>
+        <p>Техническая эволюция языка происходила через различные реализации. Первоначальная версия, разработанная в Эдинбурге, использовала строгие вычисления (strict evaluation), требуя, чтобы аргументы вычислялись до применения функций.</p>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-year">1978</div>
+                <div class="timeline-text">Оригинальный HOPE — Род Бёрстолл, Дональд Санелла и Дэвид МакКуин (Эдинбургский университет).</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1986</div>
+                <div class="timeline-text">HOPE+ — Танос Василакис, на основе интерпретатора IC-HOPE, созданного в Имперском колледже Лондона в рамках совместного проекта с British Telecom и International Computers Limited (ICL). Введён явный контроль стратегии вычисления и конструкция <em>where</em>.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1990</div>
+                <div class="timeline-text">Hope++ — Имперский колледж Лондона, проект Alvey Flagship. Добавлены базовая модульная система, вещественные числа, векторы, сопоставление с образцом и ленивые вычисления.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1994</div>
+                <div class="timeline-text">Hope+C — Имперский колледж Лондона, проект Alvey Flagship. Введены ввод-вывод на основе continuations, сопрограммы (корутины) и другие механизмы параллельного программирования, ориентированные на рабочие станции Sun-3.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1996</div>
+                <div class="timeline-text">Massey Hope+C — Университет Мэсси, Новая Зеландия. Продолжение ветви Hope+C.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1999</div>
+                <div class="timeline-text">Concurrent Massey Hope+C — Университет Мэсси, Новая Зеландия. Расширение механизмов параллелизма.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2000</div>
+                <div class="timeline-text">Реализация на C с ленивыми вычислениями по умолчанию — Росс Патерсон, Городской университет Лондона, для систем Linux. Стала эталоном для изучения и сохранения HOPE.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2007</div>
+                <div class="timeline-text">Hopeless — Александр Шабаршин. Расширение интерпретатора Патерсона с поддержкой доступа к базам данных и использованием в качестве скриптового языка.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2012</div>
+                <div class="timeline-text">Hope for Windows — Марко Альфаро. Портирование реализации Патерсона на операционную систему Windows.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2020–2027</div>
+                <div class="timeline-text">Hope NG — Аугусту Манзано, IFSP. Написан на Rust, основан на принципах Hope+ и испытал влияние работ Патерсона и Альфаро.</div>
+            </div>
+        </div>
+
+        <h3>Влияние</h3>
+        <p>Хотя HOPE так и не получил широкого распространения за пределами академической среды, многие из исследованных им концепций напрямую повлияли на более поздние языки, особенно на Miranda, а затем на Haskell. Часть этих идей также нашла отражение в развитии семейства ML, представленного языками SML и OCaml. Сегодня многие из этих основ по-прежнему присутствуют в современных языках, таких как Haskell, Scala, Rust, Elixir и Swift.</p>
+
+        <h3>Hope NG</h3>
+        <p>После периода без новых реализаций изучение и экспериментирование с языком Hope возобновились в XXI веке. В этом контексте возник проект Hope NG (Hope Next Generation), разрабатывавшийся с 2020 года профессором Аугусту Манзано из Федерального института Сан-Паулу (IFSP) и завершённый в 2027 году. Написанный на Rust, Hope NG основан на принципах Hope+ и испытал влияние работ Патерсона и Альфаро. Проект сохраняет ключевые характеристики языка, такие как функциональная ориентация и типизация данных, одновременно включая возможности, ориентированные на современное использование: поддержку интернационализации, интегрированную среду для редактирования и выполнения скриптов, явные механизмы ввода-вывода, такие как input и output, цветовые опции для людей с дальтонизмом, интерфейс на восьми языках и редактор функций в полноэкранном режиме.</p>
+        <p>Цель Hope NG — не заменить исторические реализации языка, а продолжить проект посредством современной реализации, ориентированной прежде всего на изучение, экспериментирование и преподавание функционального программирования.</p>
+        <p>В этом смысле Hope NG представляет собой исследование преемственности исторического функционального языка: какие характеристики следует сохранить, а какие можно изменить, чтобы адаптировать его к современной среде разработки. Задача состоит не в том, чтобы просто воспроизвести историческую реализацию, а в том, чтобы исследовать эволюцию языка, сохраняя узнаваемыми его основы.</p>
+    </div>
+
+    <div class="download-section">
+        <h3>Загрузки</h3>
+        <div class="download-grid">
+            <a href="https://github.com/J-AugustoManzano/hopeng/releases/latest" class="download-link">
+                <span class="icon">⊞</span>
+                <span>Интерпретатор Hope NG для Windows</span>
+                <span class="badge badge-available">ДОСТУПНО</span>
+            </a>
+            <a href="https://github.com/J-AugustoManzano/hopeng/releases/latest" class="download-link">
+                <span class="icon">🐧</span>
+                <span>Интерпретатор Hope NG для Linux</span>
+                <span class="badge badge-available">ДОСТУПНО</span>
+            </a>
+            <a href="manuais/tutorial-bailey/ru/tutor_bailey_ru.pdf" class="download-link">
+                <span class="icon">📘</span>
+                <span>Руководство Hope NG</span>
+                <span class="badge badge-available">ДОСТУПНО</span>
+            </a>
+            <a href="manuais/hope-ng/manual_hope_ng_ru/manual_hope_ng_ru.html" class="download-link">
+                <span class="icon">📗</span>
+                <span>Справочное руководство</span>
+                <span class="badge badge-available">ДОСТУПНО</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <p>Hope NG является торговой маркой/продуктом в формате Freeware.</p>
+        <p>Зарегистрирован в INPI под номером BR 51 2026 012920-6.</p>
+        <p>Автор: Аугусту Манзано.</p>
+        <p>Все права сообщества защищены.</p>
+    </div>
+</div>
+
+</div><!-- /container -->
+</body>
+</html>

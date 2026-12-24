@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Biblioteca cripto</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.45;color:#111;background:#fff;margin:0}
+.topo{background:#17375e;color:#fff;padding:10px 18px;font-size:16px}
+.topo a{color:#cfe3ff;text-decoration:none}
+.topo b{color:#fff}
+.mods{background:#e8eef6;border-bottom:1px solid #b9c7da;padding:8px 18px;font-size:16px}
+.mods a{margin-right:14px;color:#17375e;text-decoration:none;white-space:nowrap}
+.mods a.atual{font-weight:bold;text-decoration:underline}
+.corpo{padding:16px;max-width:1200px}
+h1{font-size:28px;margin:6px 0 12px}
+h2{font-size:22px;margin:22px 0 8px;color:#17375e}
+table.ref{border-collapse:collapse;width:100%;margin-bottom:8px}
+table.ref th{background:#17375e;color:#fff;text-align:left;padding:7px 10px;font-size:16px}
+table.ref td{border:1px solid #b9c7da;padding:8px 10px;vertical-align:top}
+table.ex{border-collapse:collapse;width:100%}
+table.ex td{border:1px solid #d3dbe7;padding:7px 10px;vertical-align:top}
+td.rot{width:90px;background:#f2f5fa;font-weight:bold;color:#17375e}
+code,pre{font-family:Consolas,"Courier New",monospace;font-size:17px}
+pre{margin:0;white-space:pre-wrap;word-break:break-word}
+.tipo{color:#555}
+.nota{background:#fff4d6;border:1px solid #e3c36b;padding:8px 10px;margin:10px 0}
+.mini{font-size:14px;color:#555;margin-top:24px;border-top:1px solid #ccc;padding-top:8px}
+.nav2{margin:14px 0;font-size:16px}
+a{color:#0b4a9b}
+table.lista td.f{white-space:nowrap}
+.letra{display:inline-block;margin:0 4px 4px 0}
+</style></head><body>
+<div class="topo"><a href="../index.html">Hope NG</a> &gt; <a href="../index.html">Referencia</a> &gt; <b>cripto</b></div>
+<div class="mods"><a href="../index.html">Inicio</a> | Bibliotecas: <a href="../combinators/_indice.html">combinators</a><a href="../common/_indice.html">common</a><a href="../cripto/_indice.html" class=atual>cripto</a><a href="../functional/_indice.html">functional</a><a href="../maybe/_indice.html">maybe</a><a href="../sets/_indice.html">sets</a><a href="../sort/_indice.html">sort</a><a href="../stats/_indice.html">stats</a><a href="../structures/_indice.html">structures</a><a href="../trees/_indice.html">trees</a></div>
+<div class="corpo">
+<h1>Biblioteca cripto</h1>
+<p>Cifras clásicas. Versión de la biblioteca: 1.6. Funciones: 19.</p>
+<h2>Funciones</h2>
+<table class="ref lista"><tr><th>Función</th><th>Tipo</th><th>Tipo de operación</th><th>Descripción</th></tr>
+<tr><td class="f"><a href="decrypt-albam.html"><code>decryptAlbam</code></a></td><td><code>list char -&gt; list char</code></td><td>Cifra Albam — descifrar</td><td>Deshace la cifra Albam.</td></tr>
+<tr><td class="f"><a href="decrypt-atbah.html"><code>decryptAtbah</code></a></td><td><code>list char -&gt; list char</code></td><td>Cifra Atbah — descifrar</td><td>Deshace la cifra Atbah.</td></tr>
+<tr><td class="f"><a href="decrypt-atbash.html"><code>decryptAtbash</code></a></td><td><code>list char -&gt; list char</code></td><td>Cifra Atbash — descifrar</td><td>Deshace la cifra Atbash.</td></tr>
+<tr><td class="f"><a href="decrypt-avgad.html"><code>decryptAvgad</code></a></td><td><code>list char -&gt; list char</code></td><td>Cifra Avgad — descifrar</td><td>Deshace la cifra Avgad: sustituye cada letra por la letra anterior del alfabeto (B se convierte en A, ..., A en Z).</td></tr>
+<tr><td class="f"><a href="decrypt-caesar.html"><code>decryptCaesar</code></a></td><td><code>list char # num -&gt; list char</code></td><td>Cifra de César — descifrar</td><td>Deshace la cifra de César: desplaza cada letra n posiciones hacia atrás.</td></tr>
+<tr><td class="f"><a href="decrypt-columnar.html"><code>decryptColumnar</code></a></td><td><code>list char -&gt; list char</code></td><td>Transposición en columnas — descifrar</td><td>Deshace la transposición en columnas.</td></tr>
+<tr><td class="f"><a href="decrypt-polibio.html"><code>decryptPolibio</code></a></td><td><code>list num -&gt; list char</code></td><td>Cuadrado de Polibio — descifrar</td><td>Recibe la lista de números producida por encryptPolibio (pares de fila y columna, con 0 para el espacio) y devuelve el texto.</td></tr>
+<tr><td class="f"><a href="decrypt-rail-fence.html"><code>decryptRailFence</code></a></td><td><code>list char # num -&gt; list char</code></td><td>Cerca de rieles — descifrar</td><td>Deshace la cerca de rieles: reconstruye el patrón en zigzag para el tamaño del texto, distribuye las letras por los rieles y lee en el orden del zigzag.</td></tr>
+<tr><td class="f"><a href="decrypt-vigenere.html"><code>decryptVigenere</code></a></td><td><code>list char # list char -&gt; list char</code></td><td>Cifra de Vigenère — descifrar</td><td>Deshace la cifra de Vigenère: resta, letra por letra, la posición de la letra de la clave.</td></tr>
+<tr><td class="f"><a href="encrypt-albam.html"><code>encryptAlbam</code></a></td><td><code>list char -&gt; list char</code></td><td>Cifra Albam — cifrar</td><td>Divide el alfabeto en dos mitades de 13 letras e intercambia una mitad por la otra: A se convierte en N, B en O, ..., M en Z, N en A, y así sucesivamente (es el ROT13).</td></tr>
+<tr><td class="f"><a href="encrypt-atbah.html"><code>encryptAtbah</code></a></td><td><code>list char -&gt; list char</code></td><td>Cifra Atbah — cifrar</td><td>Divide el alfabeto en tres grupos e invierte cada grupo dentro de sí mismo: de A a I (A se convierte en I, B en H, ...), de J a R (J se convierte en R, K en Q, ...) y de S a Z (S se convierte en Z, T en Y, ...).</td></tr>
+<tr><td class="f"><a href="encrypt-atbash.html"><code>encryptAtbash</code></a></td><td><code>list char -&gt; list char</code></td><td>Cifra Atbash — cifrar</td><td>Sustituye cada letra por la letra simétrica del alfabeto: A se convierte en Z, B en Y, C en X, y así hasta la Z, que se convierte en A.</td></tr>
+<tr><td class="f"><a href="encrypt-avgad.html"><code>encryptAvgad</code></a></td><td><code>list char -&gt; list char</code></td><td>Cifra Avgad — cifrar</td><td>Sustituye cada letra por la letra siguiente del alfabeto: A se convierte en B, B en C, ..., Z en A.</td></tr>
+<tr><td class="f"><a href="encrypt-caesar.html"><code>encryptCaesar</code></a></td><td><code>list char # num -&gt; list char</code></td><td>Cifra de César — cifrar</td><td>Cifra el texto desplazando cada letra n posiciones hacia delante en el alfabeto (A a Z).</td></tr>
+<tr><td class="f"><a href="encrypt-columnar.html"><code>encryptColumnar</code></a></td><td><code>list char -&gt; list char</code></td><td>Transposición en columnas — cifrar</td><td>No sustituye las letras, solo cambia su orden.</td></tr>
+<tr><td class="f"><a href="encrypt-polibio.html"><code>encryptPolibio</code></a></td><td><code>list char -&gt; list num</code></td><td>Cuadrado de Polibio — cifrar</td><td>Usa un cuadrado de 5 filas por 5 columnas con las letras en orden, sin la J (la J se trata como I).</td></tr>
+<tr><td class="f"><a href="encrypt-rail-fence.html"><code>encryptRailFence</code></a></td><td><code>list char # num -&gt; list char</code></td><td>Cerca de rieles — cifrar</td><td>Escribe el texto en zigzag sobre n rieles (filas): baja hasta el último riel, sube hasta el primero y repite.</td></tr>
+<tr><td class="f"><a href="encrypt-vigenere.html"><code>encryptVigenere</code></a></td><td><code>list char # list char -&gt; list char</code></td><td>Cifra de Vigenère — cifrar</td><td>Cifra con una palabra clave.</td></tr>
+<tr><td class="f"><a href="to-upper-str.html"><code>toUpperStr</code></a></td><td><code>list char -&gt; list char</code></td><td>Texto — apoyo</td><td>Convierte todas las letras minúsculas del texto en mayúsculas; los demás caracteres quedan como están.</td></tr>
+</table><div class="mini">Hope NG — Guía de referencia de las bibliotecas (hope/libs). Los ejemplos se ejecutaron en el intérprete y las salidas mostradas son las obtenidas.</div></div></body></html>
