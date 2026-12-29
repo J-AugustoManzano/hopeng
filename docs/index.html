@@ -266,6 +266,74 @@
             .download-section { padding: 20px 20px; }
             .prose p { text-align: left; }
         }
+
+        .contact-section {
+            margin-top: 48px;
+            padding: 28px 32px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            border-top: 3px solid var(--acc-blue);
+        }
+        .contact-section h3 {
+            font-family: var(--font-disp);
+            color: var(--text-head);
+            margin-bottom: 8px;
+        }
+        .contact-section .contact-intro {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+        .contact-form { display: grid; gap: 14px; }
+        .contact-form label {
+            display: block;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+        }
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 10px 14px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
+        .contact-form textarea { min-height: 140px; resize: vertical; }
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--acc-blue);
+        }
+        .contact-form .hp { position: absolute; left: -9999px; height: 0; width: 0; opacity: 0; }
+        .contact-form .other-wrap { display: none; }
+        .contact-form .other-wrap.show { display: block; }
+        .contact-form button {
+            justify-self: start;
+            background: #0d2818;
+            color: var(--acc-green);
+            border: 1px solid var(--acc-green);
+            border-radius: 3px;
+            padding: 10px 22px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .contact-form button:hover { background: #12381f; }
+        .contact-form button:disabled { opacity: 0.6; cursor: wait; }
+        .contact-status { font-size: 0.9rem; min-height: 1.2em; }
+        .contact-status.ok { color: var(--acc-green); }
+        .contact-status.err { color: var(--acc-gold); }
+        @media (max-width: 600px) { .contact-section { padding: 20px 20px; } }
     </style>
 
     <script>
@@ -277,6 +345,57 @@
             var target = document.getElementById("content-" + sel);
             if (target) target.classList.add("active");
         }
+    </script>
+
+    <script>
+        /* Chave pública do serviço de formulário. O e-mail de destino fica no serviço, não na página. */
+        var HOPENG_CHAVE = "1fdb979e-6bf0-46c3-be6a-d442be497368";
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll(".contact-form").forEach(function (f) {
+                var sel = f.querySelector("select");
+                var wrap = f.querySelector(".other-wrap");
+                var outro = f.querySelector("input[name=outro]");
+                var st = f.querySelector(".contact-status");
+                var btn = f.querySelector("button");
+                sel.addEventListener("change", function () {
+                    var o = sel.value === "Outro";
+                    wrap.classList.toggle("show", o);
+                    outro.required = o;
+                });
+                f.addEventListener("submit", function (ev) {
+                    ev.preventDefault();
+                    st.className = "contact-status"; st.textContent = "";
+                    if (!f.checkValidity()) { f.reportValidity(); return; }
+                    if (f.elements["site_url"].value) return;
+                    var assunto = "HOPENG - " + sel.value;
+                    if (sel.value === "Outro") assunto += ": " + outro.value.trim();
+                    var dados = {
+                        access_key: HOPENG_CHAVE,
+                        subject: assunto,
+                        from_name: "Site Hope NG",
+                        name: f.elements["nome"].value.trim(),
+                        email: f.elements["email"].value.trim(),
+                        idioma: f.getAttribute("data-lang"),
+                        message: f.elements["mensagem"].value.trim()
+                    };
+                    btn.disabled = true; btn.textContent = f.getAttribute("data-sending");
+                    fetch("https://api.web3forms.com/submit", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                        body: JSON.stringify(dados)
+                    }).then(function (r) { return r.json(); }).then(function (j) {
+                        if (j && j.success) {
+                            f.reset(); wrap.classList.remove("show");
+                            st.className = "contact-status ok"; st.textContent = f.getAttribute("data-ok");
+                        } else { throw new Error("falha"); }
+                    }).catch(function () {
+                        st.className = "contact-status err"; st.textContent = f.getAttribute("data-err");
+                    }).then(function () {
+                        btn.disabled = false; btn.textContent = f.getAttribute("data-send");
+                    });
+                });
+            });
+        });
     </script>
 </head>
 <body>
@@ -394,6 +513,22 @@
         </div>
     </div>
 
+    <div class="contact-section">
+        <h3>Contato</h3>
+        <p class="contact-intro">Envie um elogio, comunique um erro ou escreva sobre outro assunto relacionado ao Hope NG.</p>
+        <form class="contact-form" data-lang="pt-br" data-sending="Enviando..." data-ok="Mensagem enviada. Obrigado pelo contato." data-err="Não foi possível enviar a mensagem. Tente novamente mais tarde." data-send="Enviar mensagem" novalidate>
+            <div><label for="nome-pt-br">Nome</label><input type="text" id="nome-pt-br" name="nome" maxlength="100" required autocomplete="name"></div>
+            <div><label for="mail-pt-br">Seu e-mail (para a resposta)</label><input type="email" id="mail-pt-br" name="email" maxlength="150" required autocomplete="email"></div>
+            <div><label for="assunto-pt-br">Assunto</label>
+                <select id="assunto-pt-br" name="assunto" required><option value="">Escolha o assunto</option><option value="Elogio">Elogio</option><option value="Comunicação de bug">Comunicação de bug</option><option value="Sugestão">Sugestão</option><option value="Outro">Outro assunto</option></select></div>
+            <div class="other-wrap"><label for="outro-pt-br">Qual é o assunto?</label><input type="text" id="outro-pt-br" name="outro" maxlength="100"></div>
+            <div><label for="msg-pt-br">Mensagem</label><textarea id="msg-pt-br" name="mensagem" maxlength="5000" required></textarea></div>
+            <input type="text" name="site_url" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit">Enviar mensagem</button>
+            <div class="contact-status" role="status" aria-live="polite"></div>
+        </form>
+    </div>
+
     <div class="page-footer">
         <p>Hope NG é uma marca/produto em formato Freeware.</p>
         <p>Registrado no INPI sob o número BR 51 2026 012920-6.</p>
@@ -495,6 +630,22 @@
                 <span class="badge badge-available">DISPONÍVEL</span>
             </a>
         </div>
+    </div>
+
+    <div class="contact-section">
+        <h3>Contacto</h3>
+        <p class="contact-intro">Envie um elogio, comunique um erro ou escreva sobre outro assunto relacionado com o Hope NG.</p>
+        <form class="contact-form" data-lang="pt-pt" data-sending="A enviar..." data-ok="Mensagem enviada. Obrigado pelo contacto." data-err="Não foi possível enviar a mensagem. Tente novamente mais tarde." data-send="Enviar mensagem" novalidate>
+            <div><label for="nome-pt-pt">Nome</label><input type="text" id="nome-pt-pt" name="nome" maxlength="100" required autocomplete="name"></div>
+            <div><label for="mail-pt-pt">O seu e-mail (para a resposta)</label><input type="email" id="mail-pt-pt" name="email" maxlength="150" required autocomplete="email"></div>
+            <div><label for="assunto-pt-pt">Assunto</label>
+                <select id="assunto-pt-pt" name="assunto" required><option value="">Escolha o assunto</option><option value="Elogio">Elogio</option><option value="Comunicação de bug">Comunicação de bug</option><option value="Sugestão">Sugestão</option><option value="Outro">Outro assunto</option></select></div>
+            <div class="other-wrap"><label for="outro-pt-pt">Qual é o assunto?</label><input type="text" id="outro-pt-pt" name="outro" maxlength="100"></div>
+            <div><label for="msg-pt-pt">Mensagem</label><textarea id="msg-pt-pt" name="mensagem" maxlength="5000" required></textarea></div>
+            <input type="text" name="site_url" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit">Enviar mensagem</button>
+            <div class="contact-status" role="status" aria-live="polite"></div>
+        </form>
     </div>
 
     <div class="page-footer">
@@ -600,6 +751,22 @@
         </div>
     </div>
 
+    <div class="contact-section">
+        <h3>Contact</h3>
+        <p class="contact-intro">Send praise, report a bug or write about any other subject related to Hope NG.</p>
+        <form class="contact-form" data-lang="en" data-sending="Sending..." data-ok="Message sent. Thank you for getting in touch." data-err="The message could not be sent. Please try again later." data-send="Send message" novalidate>
+            <div><label for="nome-en">Name</label><input type="text" id="nome-en" name="nome" maxlength="100" required autocomplete="name"></div>
+            <div><label for="mail-en">Your e-mail (for the reply)</label><input type="email" id="mail-en" name="email" maxlength="150" required autocomplete="email"></div>
+            <div><label for="assunto-en">Subject</label>
+                <select id="assunto-en" name="assunto" required><option value="">Choose the subject</option><option value="Elogio">Praise</option><option value="Comunicação de bug">Bug report</option><option value="Sugestão">Suggestion</option><option value="Outro">Other subject</option></select></div>
+            <div class="other-wrap"><label for="outro-en">What is the subject?</label><input type="text" id="outro-en" name="outro" maxlength="100"></div>
+            <div><label for="msg-en">Message</label><textarea id="msg-en" name="mensagem" maxlength="5000" required></textarea></div>
+            <input type="text" name="site_url" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit">Send message</button>
+            <div class="contact-status" role="status" aria-live="polite"></div>
+        </form>
+    </div>
+
     <div class="page-footer">
         <p>Hope NG is a Freeware brand/product.</p>
         <p>Registered with INPI under number BR 51 2026 012920-6.</p>
@@ -701,6 +868,22 @@
                 <span class="badge badge-available">DISPONIBLE</span>
             </a>
         </div>
+    </div>
+
+    <div class="contact-section">
+        <h3>Contacto</h3>
+        <p class="contact-intro">Envíe un elogio, comunique un error o escriba sobre otro tema relacionado con Hope NG.</p>
+        <form class="contact-form" data-lang="es" data-sending="Enviando..." data-ok="Mensaje enviado. Gracias por su contacto." data-err="No fue posible enviar el mensaje. Inténtelo de nuevo más tarde." data-send="Enviar mensaje" novalidate>
+            <div><label for="nome-es">Nombre</label><input type="text" id="nome-es" name="nome" maxlength="100" required autocomplete="name"></div>
+            <div><label for="mail-es">Su correo electrónico (para la respuesta)</label><input type="email" id="mail-es" name="email" maxlength="150" required autocomplete="email"></div>
+            <div><label for="assunto-es">Asunto</label>
+                <select id="assunto-es" name="assunto" required><option value="">Elija el asunto</option><option value="Elogio">Elogio</option><option value="Comunicação de bug">Informe de error</option><option value="Sugestão">Sugerencia</option><option value="Outro">Otro tema</option></select></div>
+            <div class="other-wrap"><label for="outro-es">¿Cuál es el asunto?</label><input type="text" id="outro-es" name="outro" maxlength="100"></div>
+            <div><label for="msg-es">Mensaje</label><textarea id="msg-es" name="mensagem" maxlength="5000" required></textarea></div>
+            <input type="text" name="site_url" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit">Enviar mensaje</button>
+            <div class="contact-status" role="status" aria-live="polite"></div>
+        </form>
     </div>
 
     <div class="page-footer">
@@ -806,6 +989,22 @@
         </div>
     </div>
 
+    <div class="contact-section">
+        <h3>Contact</h3>
+        <p class="contact-intro">Envoyez un compliment, signalez un bogue ou écrivez sur un autre sujet lié à Hope NG.</p>
+        <form class="contact-form" data-lang="fr" data-sending="Envoi en cours..." data-ok="Message envoyé. Merci de votre contact." data-err="Le message n'a pas pu être envoyé. Réessayez plus tard." data-send="Envoyer le message" novalidate>
+            <div><label for="nome-fr">Nom</label><input type="text" id="nome-fr" name="nome" maxlength="100" required autocomplete="name"></div>
+            <div><label for="mail-fr">Votre e-mail (pour la réponse)</label><input type="email" id="mail-fr" name="email" maxlength="150" required autocomplete="email"></div>
+            <div><label for="assunto-fr">Sujet</label>
+                <select id="assunto-fr" name="assunto" required><option value="">Choisissez le sujet</option><option value="Elogio">Compliment</option><option value="Comunicação de bug">Signalement de bogue</option><option value="Sugestão">Suggestion</option><option value="Outro">Autre sujet</option></select></div>
+            <div class="other-wrap"><label for="outro-fr">Quel est le sujet ?</label><input type="text" id="outro-fr" name="outro" maxlength="100"></div>
+            <div><label for="msg-fr">Message</label><textarea id="msg-fr" name="mensagem" maxlength="5000" required></textarea></div>
+            <input type="text" name="site_url" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit">Envoyer le message</button>
+            <div class="contact-status" role="status" aria-live="polite"></div>
+        </form>
+    </div>
+
     <div class="page-footer">
         <p>Hope NG est une marque/produit en format Freeware.</p>
         <p>Enregistré auprès de l'INPI sous le numéro BR 51 2026 012920-6.</p>
@@ -907,6 +1106,22 @@
                 <span class="badge badge-available">VERFÜGBAR</span>
             </a>
         </div>
+    </div>
+
+    <div class="contact-section">
+        <h3>Kontakt</h3>
+        <p class="contact-intro">Senden Sie ein Lob, melden Sie einen Fehler oder schreiben Sie zu einem anderen Thema rund um Hope NG.</p>
+        <form class="contact-form" data-lang="de" data-sending="Wird gesendet..." data-ok="Nachricht gesendet. Vielen Dank für Ihre Nachricht." data-err="Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es später erneut." data-send="Nachricht senden" novalidate>
+            <div><label for="nome-de">Name</label><input type="text" id="nome-de" name="nome" maxlength="100" required autocomplete="name"></div>
+            <div><label for="mail-de">Ihre E-Mail (für die Antwort)</label><input type="email" id="mail-de" name="email" maxlength="150" required autocomplete="email"></div>
+            <div><label for="assunto-de">Betreff</label>
+                <select id="assunto-de" name="assunto" required><option value="">Betreff wählen</option><option value="Elogio">Lob</option><option value="Comunicação de bug">Fehlermeldung</option><option value="Sugestão">Vorschlag</option><option value="Outro">Anderes Thema</option></select></div>
+            <div class="other-wrap"><label for="outro-de">Welches Thema?</label><input type="text" id="outro-de" name="outro" maxlength="100"></div>
+            <div><label for="msg-de">Nachricht</label><textarea id="msg-de" name="mensagem" maxlength="5000" required></textarea></div>
+            <input type="text" name="site_url" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit">Nachricht senden</button>
+            <div class="contact-status" role="status" aria-live="polite"></div>
+        </form>
     </div>
 
     <div class="page-footer">
@@ -1012,6 +1227,22 @@
         </div>
     </div>
 
+    <div class="contact-section">
+        <h3>Contatto</h3>
+        <p class="contact-intro">Invia un elogio, segnala un errore o scrivi su un altro argomento relativo a Hope NG.</p>
+        <form class="contact-form" data-lang="it" data-sending="Invio in corso..." data-ok="Messaggio inviato. Grazie per il contatto." data-err="Non è stato possibile inviare il messaggio. Riprova più tardi." data-send="Invia messaggio" novalidate>
+            <div><label for="nome-it">Nome</label><input type="text" id="nome-it" name="nome" maxlength="100" required autocomplete="name"></div>
+            <div><label for="mail-it">La tua e-mail (per la risposta)</label><input type="email" id="mail-it" name="email" maxlength="150" required autocomplete="email"></div>
+            <div><label for="assunto-it">Oggetto</label>
+                <select id="assunto-it" name="assunto" required><option value="">Scegli l'oggetto</option><option value="Elogio">Elogio</option><option value="Comunicação de bug">Segnalazione di bug</option><option value="Sugestão">Suggerimento</option><option value="Outro">Altro argomento</option></select></div>
+            <div class="other-wrap"><label for="outro-it">Qual è l'oggetto?</label><input type="text" id="outro-it" name="outro" maxlength="100"></div>
+            <div><label for="msg-it">Messaggio</label><textarea id="msg-it" name="mensagem" maxlength="5000" required></textarea></div>
+            <input type="text" name="site_url" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit">Invia messaggio</button>
+            <div class="contact-status" role="status" aria-live="polite"></div>
+        </form>
+    </div>
+
     <div class="page-footer">
         <p>Hope NG è un marchio/prodotto in formato Freeware.</p>
         <p>Registrato presso l'INPI con il numero BR 51 2026 012920-6.</p>
@@ -1113,6 +1344,22 @@
                 <span class="badge badge-available">ДОСТУПНО</span>
             </a>
         </div>
+    </div>
+
+    <div class="contact-section">
+        <h3>Контакты</h3>
+        <p class="contact-intro">Отправьте отзыв, сообщите об ошибке или напишите по другой теме, связанной с Hope NG.</p>
+        <form class="contact-form" data-lang="ru" data-sending="Отправка..." data-ok="Сообщение отправлено. Спасибо за обращение." data-err="Не удалось отправить сообщение. Повторите попытку позже." data-send="Отправить сообщение" novalidate>
+            <div><label for="nome-ru">Имя</label><input type="text" id="nome-ru" name="nome" maxlength="100" required autocomplete="name"></div>
+            <div><label for="mail-ru">Ваш e-mail (для ответа)</label><input type="email" id="mail-ru" name="email" maxlength="150" required autocomplete="email"></div>
+            <div><label for="assunto-ru">Тема</label>
+                <select id="assunto-ru" name="assunto" required><option value="">Выберите тему</option><option value="Elogio">Похвала</option><option value="Comunicação de bug">Сообщение об ошибке</option><option value="Sugestão">Предложение</option><option value="Outro">Другая тема</option></select></div>
+            <div class="other-wrap"><label for="outro-ru">Какая тема?</label><input type="text" id="outro-ru" name="outro" maxlength="100"></div>
+            <div><label for="msg-ru">Сообщение</label><textarea id="msg-ru" name="mensagem" maxlength="5000" required></textarea></div>
+            <input type="text" name="site_url" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit">Отправить сообщение</button>
+            <div class="contact-status" role="status" aria-live="polite"></div>
+        </form>
     </div>
 
     <div class="page-footer">
