@@ -33,11 +33,11 @@ table.lista td.f{white-space:nowrap}
 <h1>union</h1>
 <table class="ref"><tr><th>Bibliothek</th><th>Funktion</th><th>Typ</th><th>Operationstyp</th></tr>
 <tr><td><a href="_indice.html">common</a></td><td><code><b>union</b></code></td><td><code>list alpha # list alpha -&gt; list alpha</code></td><td>Mengen</td></tr></table>
-<h2>Beschreibung</h2><p>Vereinigt zwei Listen ohne Wiederholungen und sortiert das Ergebnis.</p>
+<h2>Beschreibung</h2><p>Vereinigt zwei Listen ohne Wiederholungen: behält die erste Liste und hängt die Elemente der zweiten an, die noch nicht vorkommen, wie in Data.List; das Ergebnis wird nicht sortiert.</p>
 <p>Diese Funktion ist auch definiert in: <a href="../sets/union.html">sets</a>.</p>
 <h2>Verwandte Funktionen</h2>
 <p><a href="union-by.html"><code>unionBy</code></a>, <a href="intersect.html"><code>intersect</code></a>, <a href="merge.html"><code>merge</code></a></p>
 <h2>Beispiele</h2>
-<table class="ex"><tr><td class="rot">Eingabe</td><td><pre>union ([3, 1, 2], [2, 5, 4])</pre></td></tr><tr><td class="rot">Ausgabe</td><td><pre>[1, 2, 3, 4, 5] <span class="tipo">: list num</span></pre></td></tr></table><br>
+<table class="ex"><tr><td class="rot">Eingabe</td><td><pre>union ([3, 1, 2], [2, 5, 4])</pre></td></tr><tr><td class="rot">Ausgabe</td><td><pre>[3, 1, 2, 5, 4] <span class="tipo">: list num</span></pre></td></tr></table><br>
 <table class="ex"><tr><td class="rot">Eingabe</td><td><pre>union (&quot;abc&quot;, &quot;bcd&quot;)</pre></td></tr><tr><td class="rot">Ausgabe</td><td><pre>&quot;abcd&quot; <span class="tipo">: list char</span></pre></td></tr></table><br>
 <div class="nav2">&larr; <a href="unfoldr.html"><code>unfoldr</code></a> &nbsp; | &nbsp; <a href="_indice.html">Index von common</a> &nbsp; | &nbsp; <a href="union-by.html"><code>unionBy</code></a> &rarr;</div><div class="mini">Hope NG — Referenzhandbuch der Bibliotheken (hope/libs). Die Beispiele wurden im Interpreter ausgeführt, und die gezeigten Ausgaben sind die erhaltenen.</div></div></body></html>

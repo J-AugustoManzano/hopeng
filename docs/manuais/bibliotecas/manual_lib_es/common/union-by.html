@@ -33,10 +33,10 @@ table.lista td.f{white-space:nowrap}
 <h1>unionBy</h1>
 <table class="ref"><tr><th>Biblioteca</th><th>Función</th><th>Tipo</th><th>Tipo de operación</th></tr>
 <tr><td><a href="_indice.html">common</a></td><td><code><b>unionBy</b></code></td><td><code>(alpha # alpha -&gt; truval) # list alpha # list alpha -&gt; list alpha</code></td><td>Conjuntos</td></tr></table>
-<h2>Descripción</h2><p>Como union, pero la igualdad entre elementos la decide un predicado indicado; descarta los elementos de la primera lista que ya tienen un equivalente en la segunda y coloca la segunda lista completa al final; no ordena el resultado.</p>
+<h2>Descripción</h2><p>Igual que union, pero la igualdad entre los elementos la decide un predicado indicado; mantiene la primera lista y añade los elementos de la segunda sin equivalente en ella; no ordena el resultado.</p>
 <p>Esta función también está definida en: <a href="../sets/union-by.html">sets</a>.</p>
 <h2>Funciones relacionadas</h2>
 <p><a href="union.html"><code>union</code></a>, <a href="intersect-by.html"><code>intersectBy</code></a></p>
 <h2>Ejemplos</h2>
-<table class="ex"><tr><td class="rot">Entrada</td><td><pre>unionBy (lambda a, b =&gt; a mod 3 = b mod 3, [1, 2], [4, 6, 8])</pre></td></tr><tr><td class="rot">Salida</td><td><pre>[4, 6, 8] <span class="tipo">: list num</span></pre></td></tr></table><br>
+<table class="ex"><tr><td class="rot">Entrada</td><td><pre>unionBy ((\ (a, b) =&gt; a = b), [1, 2, 3], [3, 4, 1])</pre></td></tr><tr><td class="rot">Salida</td><td><pre>[1, 2, 3, 4] <span class="tipo">: list num</span></pre></td></tr></table><br>
 <div class="nav2">&larr; <a href="union.html"><code>union</code></a> &nbsp; | &nbsp; <a href="_indice.html">índice de common</a> &nbsp; | &nbsp; <a href="unique.html"><code>unique</code></a> &rarr;</div><div class="mini">Hope NG — Guía de referencia de las bibliotecas (hope/libs). Los ejemplos se ejecutaron en el intérprete y las salidas mostradas son las obtenidas.</div></div></body></html>

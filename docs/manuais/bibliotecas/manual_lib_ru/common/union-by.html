@@ -33,10 +33,10 @@ table.lista td.f{white-space:nowrap}
 <h1>unionBy</h1>
 <table class="ref"><tr><th>Библиотека</th><th>Функция</th><th>Тип</th><th>Тип операции</th></tr>
 <tr><td><a href="_indice.html">common</a></td><td><code><b>unionBy</b></code></td><td><code>(alpha # alpha -&gt; truval) # list alpha # list alpha -&gt; list alpha</code></td><td>Множества</td></tr></table>
-<h2>Описание</h2><p>Как union, но равенство элементов определяется заданным предикатом; отбрасывает элементы первого списка, у которых уже есть эквивалент во втором, и помещает весь второй список в конец; результат не сортируется.</p>
+<h2>Описание</h2><p>То же, что union, но равенство элементов определяется заданным предикатом; сохраняет первый список и добавляет элементы второго, не имеющие эквивалента в нём; результат не сортируется.</p>
 <p>Эта функция также определена в: <a href="../sets/union-by.html">sets</a>.</p>
 <h2>Связанные функции</h2>
 <p><a href="union.html"><code>union</code></a>, <a href="intersect-by.html"><code>intersectBy</code></a></p>
 <h2>Примеры</h2>
-<table class="ex"><tr><td class="rot">Ввод</td><td><pre>unionBy (lambda a, b =&gt; a mod 3 = b mod 3, [1, 2], [4, 6, 8])</pre></td></tr><tr><td class="rot">Вывод</td><td><pre>[4, 6, 8] <span class="tipo">: list num</span></pre></td></tr></table><br>
+<table class="ex"><tr><td class="rot">Ввод</td><td><pre>unionBy ((\ (a, b) =&gt; a = b), [1, 2, 3], [3, 4, 1])</pre></td></tr><tr><td class="rot">Вывод</td><td><pre>[1, 2, 3, 4] <span class="tipo">: list num</span></pre></td></tr></table><br>
 <div class="nav2">&larr; <a href="union.html"><code>union</code></a> &nbsp; | &nbsp; <a href="_indice.html">указатель: common</a> &nbsp; | &nbsp; <a href="unique.html"><code>unique</code></a> &rarr;</div><div class="mini">Hope NG — Справочник по библиотекам (hope/libs). Примеры были выполнены в интерпретаторе, а показанные результаты — полученные.</div></div></body></html>

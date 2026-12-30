@@ -4,7 +4,7 @@ Interpretador de linguagem funcional, inspirado no Hope de Burstall, MacQueen e 
 
 - Autor: José Augusto N. G. Manzano
 - Registro no INPI: BR 51 2026 012920-6
-- Versão atual: v0.20.0-rc.2612.31
+- Versão atual: v0.20.1-rc.2612.39
 - Site: https://hopeng.manzano.pro.br
 
 ## Download

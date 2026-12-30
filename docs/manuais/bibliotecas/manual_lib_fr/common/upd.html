@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>upd — common</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.45;color:#111;background:#fff;margin:0}
+.topo{background:#17375e;color:#fff;padding:10px 18px;font-size:16px}
+.topo a{color:#cfe3ff;text-decoration:none}
+.topo b{color:#fff}
+.mods{background:#e8eef6;border-bottom:1px solid #b9c7da;padding:8px 18px;font-size:16px}
+.mods a{margin-right:14px;color:#17375e;text-decoration:none;white-space:nowrap}
+.mods a.atual{font-weight:bold;text-decoration:underline}
+.corpo{padding:16px;max-width:1200px}
+h1{font-size:28px;margin:6px 0 12px}
+h2{font-size:22px;margin:22px 0 8px;color:#17375e}
+table.ref{border-collapse:collapse;width:100%;margin-bottom:8px}
+table.ref th{background:#17375e;color:#fff;text-align:left;padding:7px 10px;font-size:16px}
+table.ref td{border:1px solid #b9c7da;padding:8px 10px;vertical-align:top}
+table.ex{border-collapse:collapse;width:100%}
+table.ex td{border:1px solid #d3dbe7;padding:7px 10px;vertical-align:top}
+td.rot{width:90px;background:#f2f5fa;font-weight:bold;color:#17375e}
+code,pre{font-family:Consolas,"Courier New",monospace;font-size:17px}
+pre{margin:0;white-space:pre-wrap;word-break:break-word}
+.tipo{color:#555}
+.nota{background:#fff4d6;border:1px solid #e3c36b;padding:8px 10px;margin:10px 0}
+.mini{font-size:14px;color:#555;margin-top:24px;border-top:1px solid #ccc;padding-top:8px}
+.nav2{margin:14px 0;font-size:16px}
+a{color:#0b4a9b}
+table.lista td.f{white-space:nowrap}
+.letra{display:inline-block;margin:0 4px 4px 0}
+</style></head><body>
+<div class="topo"><a href="../index.html">Hope NG</a> &gt; <a href="../index.html">Référence</a> &gt; <a href="_indice.html">common</a> &gt; <b>upd</b></div>
+<div class="mods"><a href="../index.html">Accueil</a> | Bibliothèques: <a href="../combinators/_indice.html">combinators</a><a href="../common/_indice.html" class=atual>common</a><a href="../cripto/_indice.html">cripto</a><a href="../functional/_indice.html">functional</a><a href="../maybe/_indice.html">maybe</a><a href="../sets/_indice.html">sets</a><a href="../sort/_indice.html">sort</a><a href="../stats/_indice.html">stats</a><a href="../structures/_indice.html">structures</a><a href="../trees/_indice.html">trees</a></div>
+<div class="corpo">
+<h1>upd</h1>
+<table class="ref"><tr><th>Bibliothèque</th><th>Fonction</th><th>Type</th><th>Type d'opération</th></tr>
+<tr><td><a href="_indice.html">common</a></td><td><code><b>upd</b></code></td><td><code>Array alpha beta # list (alpha # beta) -&gt; Array alpha beta</code></td><td>Tableaux</td></tr></table>
+<h2>Description</h2><p>Renvoie un nouveau tableau dont les valeurs sont remplacées aux indices de la liste de paires (l'opérateur // de Haskell).</p>
+<h2>Fonctions liées</h2>
+<p><a href="idx.html"><code>idx</code></a>, <a href="array.html"><code>array</code></a>, <a href="accum-array.html"><code>accumArray</code></a></p>
+<h2>Exemples</h2>
+<table class="ex"><tr><td class="rot">Entrée</td><td><pre>upd (listArray ((1, 3), [10, 20, 30]), [(2, 99)])</pre></td></tr><tr><td class="rot">Sortie</td><td><pre>Arr ((1, 3), [(1, 10), (2, 99), (3, 30)]) <span class="tipo">: Array alpha beta</span></pre></td></tr></table><br>
+<div class="nav2">&larr; <a href="unzip7.html"><code>unzip7</code></a> &nbsp; | &nbsp; <a href="_indice.html">index de common</a> &nbsp; | &nbsp; <a href="variance.html"><code>variance</code></a> &rarr;</div><div class="mini">Hope NG — Guide de référence des bibliothèques (hope/libs). Les exemples ont été exécutés dans l'interpréteur et les sorties affichées sont celles obtenues.</div></div></body></html>
